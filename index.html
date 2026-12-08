@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Tran Thuong Huyen">
+<meta name="description" content="Thử thách kiến thức 18 giải pháp VDCD Group dành cho Kinh doanh và Marketing – lưu hành nội bộ.">
+<title>VDCD Group – Thử thách 18 giải pháp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--red:#7A1F24;--red2:#A52A31;--ink:#1A1A1A;--gray:#5F6670;--line:#D9DCE0;--card:#EEF0F2;--bg:#F7F8F9;--white:#fff;--ok:#1E7A46;--okbg:#E7F4EC;--no:#B3261E;--nobg:#FBEAEA;--gold:#B7862B}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:18px}
+body{font-family:Montserrat,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;min-height:100vh}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--red)}
+.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.top .in{max-width:1080px;margin:auto;display:flex;align-items:center;gap:16px;padding:12px 20px}
+.logo{height:46px;display:block}
+.wm{white-space:nowrap;font-weight:800;letter-spacing:.06em;font-size:20px;display:none}
+.wm b{color:var(--red)}
+.top .sp{flex:1}
+.top .lnk{font-weight:600;font-size:16px;text-decoration:none;color:var(--gray)}
+.top .lnk:hover{color:var(--red)}
+.wrap{max-width:1080px;margin:auto;padding:28px 20px 60px}
+.scr{display:none}.scr.on{display:block;animation:fd .35s ease}
+@keyframes fd{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1{font-size:40px;line-height:1.15;font-weight:800;text-transform:uppercase;letter-spacing:.01em}
+h1 em,h2 em{font-style:normal;color:var(--red)}
+h2{font-size:28px;font-weight:800;line-height:1.2}
+h3{font-size:21px;font-weight:700}
+.sub{font-style:italic;color:var(--gray);font-size:19px;margin-top:8px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px}
+.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:28px;align-items:start}
+.badge{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;border-radius:99px;letter-spacing:.05em;text-transform:uppercase}
+.rounds{display:grid;gap:12px;margin-top:22px}
+.rd{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.rd i{font-style:normal;flex:0 0 46px;height:46px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:20px;color:#fff;background:var(--gray)}
+.rd:nth-child(2) i{background:var(--red2)}.rd:nth-child(3) i{background:var(--red)}
+.rd b{display:block;font-size:18px}.rd span{color:var(--gray);font-size:16px}
+.rules{margin-top:18px;padding-left:22px;color:var(--gray);font-size:16px}
+.rules li{margin:4px 0}
+label.f{display:block;font-weight:700;font-size:17px;margin:16px 0 6px}
+label.f small{font-weight:500;color:var(--gray)}
+.in-t{width:100%;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:18px}
+.in-t:focus{outline:none;border-color:var(--red)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{flex:1;min-width:120px;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-weight:600;cursor:pointer}
+.seg button.on{border-color:var(--red);background:#FBF3F3;color:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 26px;border-radius:12px;border:none;font-weight:700;font-size:18px;cursor:pointer;text-decoration:none;transition:.15s}
+.btn.p{background:var(--red);color:#fff}.btn.p:hover{background:var(--red2)}
+.btn.s{background:#fff;color:var(--ink);border:1.5px solid var(--line)}.btn.s:hover{border-color:var(--red);color:var(--red)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.w{width:100%;margin-top:22px}
+.err{color:var(--no);font-weight:600;font-size:16px;margin-top:10px;min-height:1em}
+.note{color:var(--gray);font-size:15px;margin-top:10px}
+/* play */
+.hud{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.hud .lv{font-weight:800;color:var(--red);font-size:18px;text-transform:uppercase}
+.hud .sp{flex:1}
+.pill{background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 15px;font-weight:700;font-size:16px}
+.pill.fire{background:#FFF8E8;border-color:#F0DDB0;color:var(--gold)}
+.prog{height:8px;background:var(--card);border-radius:99px;overflow:hidden;margin-bottom:10px}
+.prog div{height:100%;background:var(--gray);transition:width .3s}
+.tbar{height:10px;background:var(--card);border-radius:99px;overflow:hidden}
+.tbar div{height:100%;background:var(--red);width:100%}
+.tbar.warn div{background:#D9480F}
+.qcard{margin-top:18px}
+.qmeta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.tag{display:inline-block;background:var(--card);color:var(--gray);font-weight:700;font-size:14px;padding:5px 12px;border-radius:99px;text-transform:uppercase;letter-spacing:.03em}
+.qt{font-size:24px;font-weight:700;line-height:1.4}
+.qt q{display:block;font-weight:500;font-style:italic;background:#F7F8F9;border-left:4px solid var(--red);padding:12px 16px;margin:12px 0 4px;border-radius:0 10px 10px 0;font-size:21px}
+.qt q:before,.qt q:after{content:""}
+.opts{display:grid;gap:12px;margin-top:22px}
+.opt{display:flex;gap:14px;align-items:flex-start;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:16px 18px;font-size:19px;font-weight:600;cursor:pointer;transition:.12s;line-height:1.4}
+.opt:hover:not(:disabled){border-color:var(--red);background:#FBF3F3}
+.opt .k{flex:0 0 36px;height:36px;border-radius:10px;background:var(--card);display:grid;place-items:center;font-weight:800;font-size:17px}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok .k{background:var(--ok);color:#fff}
+.opt.no{border-color:var(--no);background:var(--nobg)}.opt.no .k{background:var(--no);color:#fff}
+.opt.gone{opacity:.25}
+.opt:disabled{cursor:default}
+.fb{display:none;margin-top:20px;border-radius:14px;padding:18px 20px;font-size:18px}
+.fb.on{display:block;animation:fd .25s}
+.fb.ok{background:var(--okbg);border:1px solid #BFE0CC}.fb.no{background:var(--nobg);border:1px solid #EFC6C6}
+.fb b.h{display:block;font-size:20px;margin-bottom:4px}
+.fb.ok b.h{color:var(--ok)}.fb.no b.h{color:var(--no)}
+.fb a{font-weight:700}
+.act{display:flex;gap:12px;align-items:center;margin-top:18px;flex-wrap:wrap}
+.act .sp{flex:1}
+/* round intro */
+.ri{text-align:center;padding:50px 28px}
+.ri .num{font-size:96px;font-weight:800;color:var(--red);line-height:1}
+.ri p{font-size:20px;color:var(--gray);margin:10px 0 26px}
+/* result */
+.res-top{display:grid;grid-template-columns:280px 1fr;gap:28px;align-items:center}
+.ring{width:240px;height:240px;border-radius:50%;display:grid;place-items:center;margin:auto;position:relative}
+.ring .v{width:196px;height:196px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center}
+.ring .v b{font-size:64px;font-weight:800;line-height:1;display:block}
+.ring .v span{color:var(--gray);font-weight:600;font-size:16px}
+.rank{font-size:30px;font-weight:800;color:var(--red);text-transform:uppercase;line-height:1.2}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.kv div{background:var(--card);border-radius:12px;padding:12px 14px}
+.kv b{display:block;font-size:24px;font-weight:800}.kv span{color:var(--gray);font-size:15px;font-weight:600}
+.code{display:inline-block;font-family:ui-monospace,Consolas,monospace;background:#FBF3F3;color:var(--red);padding:4px 12px;border-radius:8px;font-weight:700}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
+.bars{display:grid;gap:14px;margin-top:14px}
+.bar .l{display:flex;justify-content:space-between;font-weight:700;font-size:17px}
+.bar .l a{font-weight:600;font-size:15px}
+.bar .t{height:14px;background:var(--card);border-radius:99px;overflow:hidden;margin-top:6px}
+.bar .t div{height:100%;border-radius:99px}
+.rv{display:grid;gap:12px;margin-top:14px}
+.rv .it{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff}
+.rv .it .q{font-weight:700;font-size:17px}
+.rv .it .a{font-size:16px;margin-top:6px}
+.rv .it .a .x{color:var(--no);font-weight:600}.rv .it .a .y{color:var(--ok);font-weight:700}
+.rv .it .e{color:var(--gray);font-size:15px;margin-top:6px}
+.sendst{font-size:16px;font-weight:600;margin-top:10px}
+.sendst.ok{color:var(--ok)}.sendst.no{color:var(--no)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 22px;border-radius:12px;font-weight:600;display:none;z-index:99;max-width:90vw;text-align:center}
+/* certificate view */
+.cert{max-width:760px;margin:auto;text-align:center;border:2px solid var(--red);border-radius:18px;background:#fff;padding:40px 30px;position:relative;overflow:hidden}
+.cert:after{content:"";position:absolute;right:-60px;top:-30px;width:150px;height:300px;border-left:10px solid var(--red);transform:rotate(28deg);opacity:.12}
+.cert .nm{font-size:34px;font-weight:800;margin:14px 0 4px}
+.cert .sc{font-size:72px;font-weight:800;color:var(--red);line-height:1;margin-top:18px}
+.vf{display:inline-block;margin-top:16px;padding:8px 16px;border-radius:99px;font-weight:700;font-size:16px}
+.vf.ok{background:var(--okbg);color:var(--ok)}.vf.no{background:var(--nobg);color:var(--no)}
+/* admin */
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:18px}
+.kpis div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.kpis b{display:block;font-size:30px;font-weight:800;color:var(--red)}
+.kpis span{color:var(--gray);font-weight:600;font-size:15px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:20px 0 12px}
+.tools .in-t{width:auto;flex:1;min-width:200px;padding:11px 14px;font-size:17px}
+.tools select.in-t{flex:0 0 auto}
+.tools label{font-weight:600;font-size:16px;display:flex;gap:6px;align-items:center}
+.tbl{overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{background:var(--card);font-weight:700;cursor:pointer;position:sticky;top:0}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.top1 td{background:#FFF8E8}
+.warnc{color:var(--no);font-weight:700}
+.setup ol{padding-left:24px;font-size:17px}.setup li{margin:8px 0}
+.setup code{background:var(--card);padding:2px 8px;border-radius:6px;font-size:15px}
+@media(max-width:820px){
+ html{font-size:17px}
+ h1{font-size:30px}.hero,.res-top,.grid2{grid-template-columns:1fr}
+ .qt{font-size:21px}.qt q{font-size:19px}.opt{font-size:18px}
+ .kv{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr 1fr}
+ .card{padding:20px}
+ .top .lnk{font-size:14px;text-align:right}
+}
+@media print{.top,.noprint{display:none!important}body{background:#fff}.card{border:none}}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:10px;height:16px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="in">
+  <img class="logo" src="data:image/png;base64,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" alt="VDCD Group" onerror="this.style.display='none';document.getElementById('wm').style.display='block'">
+  <div class="wm" id="wm">VDCD <b>GROUP</b></div>
+  <div class="sp"></div>
+  <a class="lnk" id="lnkCN" href="#" target="_blank" rel="noopener">Mở cẩm nang 18 giải pháp ↗</a>
+ </div>
+</header>
+
+<main class="wrap">
+
+<!-- HOME -->
+<section class="scr" id="sHome">
+ <div class="hero">
+  <div>
+   <span class="badge">Lưu hành nội bộ · Kinh doanh &amp; Marketing</span>
+   <h1 style="margin-top:16px">Thử thách <em>18 giải pháp</em> VDCD Group</h1>
+   <p class="sub">Kiểm tra mức độ nắm giải pháp và cách dùng cẩm nang trước khi gặp khách.</p>
+   <div class="rounds">
+    <div class="rd"><i>1</i><div><b>Vòng 1 · Trung bình</b><span>Nhận diện giải pháp, nhóm, đầu ra · 10 câu × 2 điểm · 30 giây/câu</span></div></div>
+    <div class="rd"><i>2</i><div><b>Vòng 2 · Khá</b><span>Tình huống khách hàng, xử lý phản đối · 10 câu × 3 điểm · 45 giây/câu</span></div></div>
+    <div class="rd"><i>3</i><div><b>Vòng 3 · Khó</b><span>Pháp lý, số liệu, khác biệt, bán kèm · 10 câu × 5 điểm · 60 giây/câu</span></div></div>
+   </div>
+   <ul class="rules">
+    <li>Tổng 30 câu, tối đa 100 điểm. Hết giờ tính là sai.</li>
+    <li>Mỗi lượt thi được dùng 1 lần trợ giúp <b>50:50</b>.</li>
+    <li>Câu hỏi xáo trộn ngẫu nhiên cho từng người.</li>
+    <li>Rời khỏi màn hình thi sẽ được ghi nhận.</li>
+   </ul>
+  </div>
+  <div class="card">
+   <h3>Thông tin người dự thi</h3>
+   <label class="f" for="iName">Họ và tên *</label>
+   <input class="in-t" id="iName" autocomplete="name" placeholder="VD: Nguyễn Văn A">
+   <label class="f" for="iUnit">Đơn vị / Công ty thành viên *</label>
+   <input class="in-t" id="iUnit" placeholder="VD: VDCD Map, Ban Chiến lược…">
+   <label class="f">Bộ phận *</label>
+   <div class="seg" id="iDept"><button type="button" data-v="Kinh doanh">Kinh doanh</button><button type="button" data-v="Marketing">Marketing</button><button type="button" data-v="Khác">Khác</button></div>
+   <label class="f" for="iContact">Email hoặc số điện thoại <small>(không bắt buộc)</small></label>
+   <input class="in-t" id="iContact" placeholder="Để Ban tổ chức liên hệ khi cần">
+   <div class="err" id="homeErr"></div>
+   <button class="btn p w" id="bStart">Bắt đầu thử thách →</button>
+   <p class="note">Kết quả hiện ngay trên màn hình của anh/chị và được gửi về Ban tổ chức để tổng hợp.</p>
+  </div>
+ </div>
+</section>
+
+<!-- ROUND INTRO -->
+<section class="scr" id="sRound">
+ <div class="card ri">
+  <div class="tag" id="riTag">Vòng</div>
+  <div class="num" id="riNum">1</div>
+  <h2 id="riName"></h2>
+  <p id="riDesc"></p>
+  <button class="btn p" id="bRound">Vào vòng thi →</button>
+ </div>
+</section>
+
+<!-- PLAY -->
+<section class="scr" id="sPlay">
+ <div class="hud">
+  <span class="lv" id="hLv"></span>
+  <span class="pill" id="hQ"></span>
+  <span class="sp"></span>
+  <span class="pill fire" id="hStreak" style="display:none"></span>
+  <span class="pill" id="hScore"></span>
+  <span class="pill" id="hTime"></span>
+ </div>
+ <div class="prog"><div id="pBar"></div></div>
+ <div class="tbar" id="tWrap"><div id="tBar"></div></div>
+ <div class="card qcard">
+  <div class="qmeta"><span class="tag" id="qType"></span><span class="tag" id="qPts"></span></div>
+  <div class="qt" id="qText"></div>
+  <div class="opts" id="qOpts"></div>
+  <div class="fb" id="qFb"></div>
+  <div class="act">
+   <button class="btn s" id="b5050">Trợ giúp 50:50</button>
+   <span class="sp"></span>
+   <button class="btn p" id="bNext" style="display:none">Câu tiếp →</button>
+  </div>
+ </div>
+</section>
+
+<!-- RESULT -->
+<section class="scr" id="sResult">
+ <div class="card">
+  <div class="res-top">
+   <div class="ring" id="rRing"><div class="v"><div><b id="rScore">0</b><span>/ 100 điểm</span></div></div></div>
+   <div>
+    <div class="tag">Kết quả của anh/chị</div>
+    <h2 style="margin-top:10px" id="rName"></h2>
+    <p class="sub" id="rMeta" style="margin-top:2px"></p>
+    <div class="rank" id="rRank" style="margin-top:12px"></div>
+    <p id="rMsg" style="margin-top:6px;font-size:18px"></p>
+    <div class="kv">
+     <div><b id="rC"></b><span>Câu đúng</span></div>
+     <div><b id="rD"></b><span>Thời gian làm</span></div>
+     <div><b id="rId" style="font-size:18px;word-break:break-all"></b><span>Mã kết quả</span></div>
+    </div>
+    <div class="sendst" id="rSend"></div>
+   </div>
+  </div>
+  <div class="act noprint" style="margin-top:24px">
+   <button class="btn p" id="bCopy">Sao chép link kết quả</button>
+   <button class="btn s" id="bPrint">In / lưu PDF</button>
+   <button class="btn s" id="bResend" style="display:none">Gửi lại kết quả</button>
+   <span class="sp"></span>
+   <button class="btn s" id="bAgain">Làm lại</button>
+  </div>
+ </div>
+ <div class="grid2">
+  <div class="card"><h3>Điểm theo vòng</h3><div class="bars" id="rRounds"></div></div>
+  <div class="card"><h3>Mức nắm theo nhóm giải pháp</h3><div class="bars" id="rGroups"></div></div>
+ </div>
+ <div class="card" style="margin-top:22px">
+  <h3 id="rvH">Các câu cần ôn lại</h3>
+  <p class="note">Bấm “Mở giải pháp” để xem lại thẻ sản phẩm trong cẩm nang.</p>
+  <div class="rv" id="rReview"></div>
+ </div>
+</section>
+
+<!-- VIEW RESULT LINK -->
+<section class="scr" id="sView">
+ <div class="cert" id="vCert"></div>
+ <div style="text-align:center;margin-top:22px" class="noprint">
+  <button class="btn s" onclick="window.print()">In / lưu PDF</button>
+  <a class="btn p" href="./" style="margin-left:8px">Tự làm bài thử thách →</a>
+ </div>
+</section>
+
+<!-- ADMIN -->
+<section class="scr" id="sAdmin">
+ <span class="badge">Trang quản trị</span>
+ <h1 style="margin-top:14px">Tổng hợp <em>kết quả</em></h1>
+ <div id="aLogin" class="card" style="max-width:520px;margin-top:20px">
+  <label class="f" for="aKey" style="margin-top:0">Mật khẩu quản trị</label>
+  <input class="in-t" id="aKey" type="password" placeholder="Mật khẩu đã đặt trong Google Apps Script">
+  <div class="err" id="aErr"></div>
+  <button class="btn p w" id="bLoad">Xem kết quả</button>
+ </div>
+ <div id="aSetup" class="card setup" style="margin-top:20px;display:none"></div>
+ <div id="aBody" style="display:none">
+  <div class="kpis" id="aKpi"></div>
+  <div class="tools">
+   <input class="in-t" id="aQ" placeholder="Tìm tên, đơn vị, mã kết quả…">
+   <select class="in-t" id="aDept"><option value="">Tất cả bộ phận</option><option>Kinh doanh</option><option>Marketing</option><option>Khác</option></select>
+   <label><input type="checkbox" id="aBest" checked> Chỉ lấy lượt cao nhất mỗi người</label>
+   <button class="btn s" id="bRefresh">Tải lại</button>
+   <button class="btn s" id="bCsv">Xuất CSV</button>
+  </div>
+  <div class="tbl"><table><thead><tr id="aHead"></tr></thead><tbody id="aRows"></tbody></table></div>
+  <div class="grid2">
+   <div class="card"><h3>Giải pháp anh em hay sai nhất</h3><p class="note">Tỷ lệ trả lời sai theo từng giải pháp – ưu tiên đào tạo lại từ trên xuống.</p><div class="bars" id="aSol"></div></div>
+   <div class="card"><h3>Dạng câu hỏi yếu nhất</h3><p class="note">Tỷ lệ sai theo kỹ năng.</p><div class="bars" id="aType"></div>
+    <h3 style="margin-top:26px">Điểm trung bình theo bộ phận</h3><div class="bars" id="aDeptB"></div></div>
+  </div>
+ </div>
+</section>
+
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ======= CẤU HÌNH – CHỈ CẦN SỬA DÒNG SHEET_URL ======= */
+const CFG={
+  SHEET_URL:"https://script.google.com/macros/s/AKfycbw2D7LKfj0dV5sSTNrQ4baq0gcgaIFGOVPtDX6cBmny5nAzOHMCjK0eSHyuIgY73CfU/exec",   // Dán link Ứng dụng web Google Apps Script vào giữa hai dấu ""
+  CAMNANG:"https://san-pham-giai-phap-vdcd-2027.vercel.app/",
+  PER:[10,10,10], TIME:[30,45,60], PTS:[2,3,5], SALT:"VDCD-TT-2027"
+};
+/* ===================================================== */
+
+const L={"DDBD": "Luật Đo đạc và bản đồ 2018", "ND27": "NĐ 27/2019/NĐ-CP", "ND39": "NĐ 39/2026/NĐ-CP", "TT16": "Thông tư 16/2022/TT-BTNMT", "PKND": "Luật Phòng không nhân dân 2024", "ND288": "NĐ 288/2025/NĐ-CP", "LDD": "Luật Đất đai 2024", "KH2959": "KH 2959/KH-BNNMT-BCA", "ND326": "NĐ 326/2026/NĐ-CP", "LXD": "Luật Xây dựng 2025", "ND217": "NĐ 217/2026/NĐ-CP", "LKS": "Luật Địa chất và khoáng sản 2024", "VB63": "VBHN 63/VBHN-BNNMT", "LQH": "Luật Quy hoạch đô thị và nông thôn 2024", "ND88": "NĐ 88/2024/NĐ-CP", "NQ57": "Nghị quyết 57-NQ/TW", "LDL": "Luật Dữ liệu 2024", "TT43": "Thông tư 43/2026/TT-BNNMT", "LDS": "Luật Di sản văn hóa 2024", "ND308": "NĐ 308/2025/NĐ-CP", "QD2026": "Quyết định 2026/QĐ-TTg", "VB51": "Luật Di sản văn hóa · VBHN 51/2026", "QD2026b": "Quyết định 2026/QĐ-TTg · 2021", "LDLich": "Luật Du lịch 09/2017/QH14"};
+const G={1:"Khảo sát số",2:"Giám sát số",3:"Thiết kế số",4:"Chuyển đổi số"};
+const GD={"1": "Đo đạc, bản đồ, mô hình 3D hiện trạng", "2": "Theo dõi công trình, mỏ, biến động đô thị", "3": "Quy hoạch, thiết kế xây dựng, BIM, sa bàn", "4": "Sản phẩm tích hợp: bản đồ số, CSDL, di sản, du lịch"};
+const P=[{"id": 1, "g": 1, "n": "Bản đồ địa hình", "t": "Khảo sát bằng UAV: nhanh hơn, dày điểm đo hơn, xem được 3D", "pitch": "Dự án nào cũng bắt đầu từ bản đồ địa hình. VDCD bay UAV có RTK, bàn giao bình đồ ảnh, mô hình 3D, đồng mức và bản đồ địa hình VN-2000. Nhanh hơn, dày điểm đo hơn, và chủ đầu tư xem hiện trạng ngay trên điện thoại.", "pain": ["Khảo sát chậm|Kéo lùi thiết kế, giải phóng mặt bằng và giải ngân.", "Ít điểm đo|Sai khối lượng đào đắp, phát sinh chi phí khi thi công.", "Bản vẽ 2D khó hình dung|Khó báo cáo lãnh đạo, khó thuyết phục nhà đầu tư."], "out": ["Bình đồ ảnh|0,5–3 cm/điểm ảnh", "Đường đồng mức|Theo khoảng cao đều", "Bản đồ địa hình|Tỷ lệ 1:500–1:2.000", "DSM · DEM|Bề mặt và địa hình", "Mô hình 3D online|Đo trực tiếp, chia sẻ link", "Mặt cắt dọc, ngang|Khối lượng đào đắp"], "st": ["Khảo sát, xin phép bay", "Đo khống chế GCP, RTK", "Bay chụp ảnh, LiDAR", "Xử lý ảnh, dựng DSM/DEM", "Biên tập bản đồ", "Kiểm tra, bàn giao"], "dif": ["Hàng triệu điểm đo|Thay vì vài trăm điểm. Khối lượng tính trên bề mặt liên tục, sát thực tế.", "Một lần bay, nhiều việc|Cùng bộ dữ liệu dùng cho thiết kế, GPMB, BIM, giám sát và truyền thông dự án.", "Xem 3D không cần ra hiện trường|Bàn giao kèm nền tảng 3D: xoay góc nhìn, đo trực tiếp, chia sẻ bằng link."], "law": [["DDBD,ND27,ND39", "Sản phẩm làm đúng quy định về hoạt động đo đạc, nghiệm thu theo quy chuẩn."], ["TT16", "UAV đã có định mức chính thức cho bản đồ địa hình 1:500, 1:1.000 – lập dự toán được."], ["PKND,ND288", "Bay đúng quy định: thiết bị đăng ký, phi công có giấy phép, xin phép bay trước."]], "pr": ["Tính theo ha", "Tham chiếu thị trường 50.000 – 350.000 đ/ha (giá bay chụp của đơn vị tư nhân, chưa gồm biên tập bản đồ; nguồn: Báo cáo thị trường UAV 14/11/2026).", "Bậc giá theo diện tích và địa hình; cộng thêm khi có LiDAR, mặt cắt, yêu cầu gấp.", "VDCD bán kết quả đạt nghiệm thu, không bán giờ bay."], "qa": ["Bên khác bay rẻ hơn nhiều.|Họ giao ảnh; VDCD giao bản đồ đạt nghiệm thu, có kiểm tra độc lập. Mời anh/chị so trên cùng đầu ra.", "UAV có chính xác bằng toàn đạc không?|Bay có RTK và điểm khống chế. Anh/chị chọn điểm bất kỳ, VDCD đối soát bằng toàn đạc.", "Khu này có xin bay được không?|VDCD lo hồ sơ cấp phép theo NĐ 288 và tính sẵn thời gian xin phép vào tiến độ."], "pj": ["Khu đô thị Dung Quất|Địa hình làm nền quy hoạch, tính khối lượng đào lấp", "Tuyến đường 5 km, Đắk Nông|Đồng mức, mặt cắt các tuyến; tách lớp đất, lớp cây", "Khánh Vĩnh, 05/2024|Bản đồ địa hình, đường đồng mức"], "x": [9, 10, 4, 11]}, {"id": 2, "g": 1, "n": "Bản đồ địa chính", "t": "Đo đạc UAV + AI, quy chủ trên ảnh 3D, dữ liệu chuẩn CSDL đất đai", "pitch": "Nhiều xã đang chạy hạn hoàn thành dữ liệu đất đai. VDCD bay UAV, dùng AI bóc ranh thửa trên nền hiện trạng liền mạch; cán bộ và người dân xác nhận ranh ngay trên ảnh 3D. Ít lần gặp dân, dữ liệu đúng chuẩn CSDL.", "pain": ["Chạy hạn CSDL đất đai|Lãnh đạo tỉnh chịu trách nhiệm về tiến độ.", "Dữ liệu sai lệch|Phải chỉnh lý, đo lại khi chưa “đúng – đủ – sạch – sống”.", "Tranh chấp ranh giới|Người dân khó tin bản vẽ kỹ thuật 2D."], "out": ["Bình đồ ảnh|Nền hiện trạng liền mạch", "Ranh thửa AI|Kỹ thuật viên rà soát", "Bản đồ địa chính số|Theo quy chuẩn hiện hành", "Mô hình 3D|Quy chủ trực quan", "Tường địa chính 3D|Phát hiện lấn chiếm", "Dữ liệu CSDL|Thuộc tính thửa đất"], "st": ["Chuẩn bị, xin phép bay", "Lập lưới, GCP", "Bay chụp, AI bóc ranh", "Đối soát, kê khai", "Biên tập, xây CSDL", "Kiểm tra, nghiệm thu"], "dif": ["Dữ liệu XYZ, liền mạch|Ranh thửa trên nền hiện trạng thống nhất, không ghép từng thửa thủ công.", "Quy chủ trên ảnh 3D|Người dân thấy nhà, đất của mình, dễ xác nhận, giảm số lần gặp.", "AI gợi ý, người kiểm tra|AI bóc ranh nhanh; kỹ thuật viên rà soát để đạt nghiệm thu."], "law": [["LDD", "Bản đồ địa chính là căn cứ đăng ký đất đai và xây CSDL."], ["KH2959", "Bộ NN&MT và Bộ Công an đẩy mạnh đo đạc, hoàn thành CSDL quốc gia về đất đai."], ["ND326", "Từ 01/9/2026, mỗi thửa đất có mã định danh 12 số."]], "pr": ["Theo ha hoặc theo xã", "Đối chiếu định mức, đơn giá đo đạc của từng tỉnh.", "Nhận thầu phụ bay chụp hoặc trọn gói đến CSDL.", "VDCD bán kết quả đạt nghiệm thu, không bán giờ bay."], "qa": ["Tỉnh chưa có đơn giá UAV.|VDCD làm thầu phụ cùng nhà thầu chính, chia sẻ số liệu thực tế để Sở xây dựng đơn giá.", "AI bóc ranh có sai không?|AI chỉ gợi ý; kỹ thuật viên rà soát toàn bộ và đối soát hiện trường trước khi nghiệm thu.", "Dân có chấp nhận không?|Người dân xem nhà, đất mình trên ảnh 3D nên dễ xác nhận ranh hơn bản vẽ giấy."], "pj": ["Xã Bình Minh, Ninh Bình|Một đội, một ngày ra khoảng 2.000 hộ; chỉ một lần gặp dân", "Thí điểm Tây Sơn, Bình Định|Ranh thửa từ AI, đánh số nhà tự động", "Xã Đồng Tiến, Hà Tĩnh|AI bóc ranh thửa, áp dữ liệu địa chính"], "x": [12, 9, 13]}, {"id": 3, "g": 1, "n": "Bản đồ nền 2D, 3D", "t": "Ảnh rõ đến từng viên gạch, mô hình 3D đo được, chia sẻ bằng link", "pitch": "Lãnh đạo cần thấy hiện trạng thật trước khi quyết định. VDCD dựng bản đồ nền 2D độ phân giải cao và mô hình 3D đo đạc được, mở trên điện thoại, chia sẻ bằng link. Một bộ nền dùng chung cho đất đai, xây dựng, quy hoạch.", "pain": ["Nền bản đồ cũ, mờ|Ảnh vệ tinh không đủ chi tiết để đo đạc.", "Mỗi ngành một bản đồ|Dữ liệu rời rạc, không dùng chung được.", "Phải ra hiện trường|Mất thời gian mỗi khi cần xem, đo nhanh."], "out": ["Ảnh trực giao 2D|Rõ chi tiết nhỏ", "Mô hình 3D|Đo dài, diện tích, chiều cao", "Ảnh 360°|Xem từ từng vị trí", "Đám mây điểm|Tách lớp đất, lớp cây", "Nền tảng web|Chia sẻ bằng link", "Lớp bản đồ GIS|Tích hợp dữ liệu ngành"], "st": ["Khảo sát, xin phép bay", "Đo khống chế GCP", "Bay chụp thẳng, xiên", "Dựng 2D, 3D", "Tích hợp lớp GIS", "Bàn giao, đào tạo"], "dif": ["Chi tiết đến từng viên gạch|Đếm, đo, vẽ trực tiếp trên ảnh 2D và mô hình 3D.", "Một nền, nhiều ngành|Đất đai, xây dựng, quy hoạch, an ninh dùng chung một bộ dữ liệu.", "Dễ dùng như bản đồ điện thoại|Lãnh đạo tự xoay, đo, tra cứu, không cần phần mềm chuyên dụng."], "law": [["DDBD,ND27", "Sản phẩm làm đúng quy định về hoạt động đo đạc, theo quy chuẩn."], ["TT16", "UAV đã có định mức cho CSDL nền địa lý 1:2.000, 1:5.000."], ["ND288", "Bay đúng quy định: thiết bị đăng ký, phi công có giấy phép, xin phép bay trước."]], "pr": ["Theo ha hoặc km²", "Tùy độ phân giải 2D và mức chi tiết 3D.", "Cộng phí duy trì nền tảng khi xem trực tuyến."], "qa": ["Đã có ảnh vệ tinh rồi.|Ảnh UAV chi tiết hơn nhiều, đo được kích thước nhà, đường; ảnh vệ tinh không đo chính xác được.", "Dữ liệu có bảo mật không?|Phân quyền truy cập theo từng người dùng; dữ liệu được kiểm duyệt trước khi bàn giao.", "Cán bộ có dùng được không?|Giao diện như bản đồ điện thoại; VDCD đào tạo tại chỗ khi bàn giao."], "pj": ["Bà Nà|Mô hình 3D chi tiết đến hốc nhà, từng viên đá", "Kinh thành Huế|Đo đường theo tọa độ khu vực trên nền 3D", "Xã Lam Thành, Nghệ An|Chồng quy hoạch lên hiện trạng, gửi link nhà đầu tư"], "x": [1, 11, 13]}, {"id": 4, "g": 2, "n": "Autotimelapse", "t": "Camera chụp công trường tự động, AI báo tiến độ, xem từ xa", "pitch": "Chủ đầu tư không thể có mặt ở công trường mỗi ngày. Autotimelapse của VDCD chụp tự động theo lịch, lưu trữ suốt dự án, xuất video timelapse và AI phân tích tiến độ. Mọi báo cáo đều có bằng chứng hình ảnh.", "pain": ["Không thấy hiện trường|Báo cáo tiến độ bằng lời, thiếu bằng chứng.", "Chậm tiến độ phát hiện muộn|Giải ngân, nghiệm thu bị kéo dài.", "Tư liệu rời rạc|Ảnh chụp tay không đủ để đối chiếu, truyền thông."], "out": ["Ảnh tự động|Theo lịch, lưu trữ lớn", "Báo cáo tiến độ AI|Biểu đồ tự động", "So sánh hiện trạng|Trước và sau", "Video timelapse|Theo ngày, tháng", "Cảm biến môi trường|Nhiệt độ, độ ẩm", "Xem trực tuyến|Điện thoại, máy tính"], "st": ["Khảo sát vị trí", "Lắp camera, nguồn điện", "Cài lịch chụp", "Truyền dữ liệu", "AI phân tích tiến độ", "Báo cáo định kỳ"], "dif": ["Lưu trữ suốt dự án|Hệ thống lưu ảnh dung lượng lớn, xem lại bất kỳ thời điểm nào.", "AI đọc tiến độ|Tự so sánh, vẽ biểu đồ tiến độ, không cần người xem từng ảnh.", "Tự phát triển thiết bị|Thiết bị truyền dẫn tự làm từ vi mạch, chủ động sửa chữa, nâng cấp."], "law": [["LXD", "Khung pháp lý mới cho hoạt động xây dựng từ 01/7/2026."], ["ND217", "Quy định ứng dụng BIM và giải pháp công nghệ số trong xây dựng."]], "pr": ["Thuê bao tháng", "Theo số camera, tần suất chụp, thời gian lưu trữ.", "Tính thêm khi có cảm biến môi trường, báo cáo AI."], "qa": ["Đã có camera an ninh rồi.|Camera an ninh không xuất timelapse, không phân tích tiến độ; VDCD có thể gắn AI lên camera sẵn có nếu phù hợp.", "Công trường xa, khó lắp đặt.|VDCD khảo sát nguồn điện, đường truyền trước và đề xuất phương án phù hợp từng vị trí.", "Chi phí có đáng không?|Một video tiến độ thay nhiều chuyến kiểm tra, đồng thời là tư liệu truyền thông dự án."], "pj": ["Phoenix Hạ Long|Lưu trữ lớn, timelapse thời gian thực, AI phân tích tiến độ", "Kooralbyn Valley Golf, Úc|Triển khai tại dự án nước ngoài", "Sân golf Đông Triều|So sánh nền địa hình theo tiến độ thi công"], "x": [3, 10, 11]}, {"id": 5, "g": 2, "n": "Giám sát mỏ", "t": "Đo hiện trạng khai thác, tính khối lượng, phát hiện vượt ranh bằng UAV", "pitch": "Đo khối lượng mỏ bằng vài điểm toàn đạc dễ sai, dễ tranh cãi. VDCD bay UAV tạo bề mặt từ hàng triệu điểm đo, tính khối lượng trên bề mặt liên tục, dựng tường ranh giới 3D để thấy ngay phần khai thác vượt ranh.", "pain": ["Khối lượng khó chứng minh|Ít điểm đo, mỗi bên một số liệu.", "Khai thác vượt ranh|Phát hiện muộn, bị xử phạt, thất thu.", "Báo cáo định kỳ tốn công|Đo đạc thủ công mất nhiều ngày."], "out": ["Mô hình 3D mỏ|Nền địa hình hiện trạng", "Trữ lượng còn lại|Theo ranh cấp phép", "Tường ranh giới 3D|Thấy ngay vượt ranh", "Khối lượng khai thác|Theo từng kỳ", "Bản đồ hiện trạng|Phục vụ báo cáo", "So sánh các kỳ|Biến động bề mặt"], "st": ["Khảo sát, xin phép bay", "Dẫn mốc, GCP", "Bay chụp định kỳ", "Dựng bề mặt 3D", "Tính khối lượng", "Báo cáo, so sánh kỳ"], "dif": ["Hàng triệu điểm đo|Khối lượng tính bằng tích phân trên bề mặt, không nội suy từ vài mặt cắt.", "Đối soát được|Kiểm tra bằng toàn đạc tại điểm bất kỳ khi cần.", "Linh hoạt cách làm|Doanh nghiệp tự bay, VDCD cung cấp nền tảng xử lý; hoặc VDCD làm trọn gói."], "law": [["LKS", "Khai thác phải đúng khu vực, ranh giới được cấp phép."], ["VB63", "Quy định bản đồ hiện trạng và kiểm soát sản lượng khai thác."], ["ND288", "Bay đúng quy định: thiết bị đăng ký, phi công có giấy phép, xin phép bay trước."]], "pr": ["Theo kỳ đo", "Theo diện tích mỏ và tần suất đo (tháng, quý).", "Gói thuê nền tảng khi doanh nghiệp tự bay."], "qa": ["Đo toàn đạc quen rồi.|Toàn đạc chính xác từng điểm nhưng ít điểm; UAV đo dày hơn nhiều và vẫn đối soát được bằng toàn đạc.", "Cơ quan có chấp nhận số liệu?|Dữ liệu theo hệ VN-2000, kèm báo cáo kỹ thuật và điểm kiểm tra để đối chiếu.", "Lo lộ số liệu khai thác.|Dữ liệu phân quyền, chỉ doanh nghiệp và người được cấp quyền mới xem được."], "pj": ["Mỏ Hòn Sóc · Phú Mỹ · Trà Đuốc|So sánh hiện trạng khai thác, nền địa hình 3D, tính trữ lượng, tường ranh giới"], "x": [1, 4, 14]}, {"id": 6, "g": 2, "n": "Theo dõi biến động đô thị", "t": "Bay định kỳ, so sánh các kỳ, phát hiện sớm xây sai phép, lấn chiếm", "pitch": "Sau sắp xếp chính quyền hai cấp, xã, phường gánh thêm quản lý đất đai và trật tự xây dựng. VDCD bay định kỳ, so sánh giữa các kỳ, chỉ ra nhà xây mới, lấn chiếm, thay đổi chiều cao để cán bộ xử lý từ sớm.", "pain": ["Vi phạm phát hiện muộn|Công trình xây xong mới xử lý.", "Thiếu người kiểm tra|Địa bàn rộng, cán bộ ít.", "Thiếu bằng chứng|Khó xác định thời điểm, mức độ vi phạm."], "out": ["Ảnh định kỳ|Theo tháng, quý", "Tường địa chính 3D|So ranh với hiện trạng", "Đo chiều cao, mép nhà|Trên mô hình 3D", "Báo cáo biến động|Điểm nghi vi phạm", "Đo lộ giới|Lòng đường, vỉa hè", "Bản đồ trực tuyến|Đánh dấu, giao việc"], "st": ["Bay nền kỳ đầu", "Lập lịch bay định kỳ", "Bay các kỳ sau", "So sánh tự động", "Đánh dấu biến động", "Báo cáo, giao xử lý"], "dif": ["So sánh có tọa độ|Biết chính xác vị trí, diện tích, chiều cao thay đổi.", "Tường địa chính 3D|Gióng ranh thửa lên mô hình 3D, thấy ngay phần lấn ra ngoài.", "Bằng chứng theo thời gian|Lưu ảnh từng kỳ, xác định được thời điểm phát sinh."], "law": [["LDD", "Quy định rõ hành vi chiếm đất, sử dụng đất sai mục đích."], ["LXD", "Khung pháp lý mới về cấp phép, quản lý xây dựng từ 01/7/2026."], ["ND288", "Bay đúng quy định: thiết bị đăng ký, phi công có giấy phép, xin phép bay trước."]], "pr": ["Thuê bao theo xã", "Theo diện tích và tần suất bay (tháng, quý).", "Có gói theo sự kiện sau bão, lũ, sạt lở."], "qa": ["Xã tự mua flycam bay được.|Flycam cho ảnh để xem; VDCD cho dữ liệu có tọa độ, so sánh giữa các kỳ và báo cáo biến động.", "Bay định kỳ có xin phép được?|VDCD lập hồ sơ cấp phép bay theo lịch định kỳ cho từng xã.", "Ngân sách xã hạn chế.|Thuê bao theo tháng, quý; không cần đầu tư thiết bị và nhân lực bay."], "pj": ["Gia Lai|Thống kê nhà xây mới, lấn chiếm, sai mục đích, thay đổi chiều cao", "Phú Quốc|Bay chụp phát hiện sai lệch xây dựng", "Thành phố Lạng Sơn|Đo lộ giới công trình, lòng đường"], "x": [13, 2, 3]}, {"id": 7, "g": 3, "n": "Thiết kế quy hoạch kinh tế hạ tầng", "t": "Quy hoạch trên nền hiện trạng thật: địa hình, địa chính, 3D", "pitch": "Quy hoạch vẽ trên nền bản đồ cũ thường vướng khi triển khai: lệch địa hình, chồng lấn đất dân. VDCD lập quy hoạch trên nền địa hình, địa chính và mô hình 3D hiện trạng, chồng lớp để lãnh đạo, nhà đầu tư thấy ngay tác động.", "pain": ["Nền bản đồ lỗi thời|Quy hoạch lệch hiện trạng, phải điều chỉnh.", "Khó dự toán GPMB, san nền|Thiếu số liệu địa hình, địa chính.", "Khó thuyết phục|Bản vẽ 2D khó hình dung với lãnh đạo, nhà đầu tư."], "out": ["Nền hiện trạng|Địa hình, địa chính, 3D", "Hạ tầng kỹ thuật|Giao thông, cấp thoát nước", "Khối lượng san nền|Đào đắp sơ bộ", "Hồ sơ quy hoạch|Bản vẽ, thuyết minh", "Link chia sẻ|Cho nhà đầu tư", "Chồng lớp quy hoạch|Trên mô hình 3D"], "st": ["Khảo sát hiện trạng UAV", "Lập nhiệm vụ", "Phương án quy hoạch", "Mô phỏng 3D", "Lấy ý kiến", "Hoàn thiện hồ sơ"], "dif": ["Thiết kế trên dữ liệu thật|Địa hình, địa chính, 3D từ cùng một lần bay.", "Thấy trước tác động|Chồng quy hoạch lên hiện trạng: nhà nào thuộc khu công nghiệp, khu đô thị.", "Chia sẻ dễ dàng|Gửi link cho nhà đầu tư tra hiện trạng, quy hoạch, địa chính từng thửa."], "law": [["LQH", "Quy hoạch phải công bố công khai chậm nhất 15 ngày sau khi phê duyệt."], ["DDBD", "Số liệu nền làm đúng quy định về hoạt động đo đạc."]], "pr": ["Theo ha quy hoạch", "Theo loại quy hoạch, tỷ lệ bản đồ và quy mô.", "Khảo sát hiện trạng UAV có thể tách thành gói riêng."], "qa": ["Đã có đơn vị tư vấn quy hoạch.|VDCD cung cấp nền hiện trạng UAV cho đơn vị tư vấn, hoặc làm trọn gói.", "Quy hoạch mất nhiều thời gian.|Có nền hiện trạng ngay sau khi bay, rút ngắn khâu khảo sát.", "Người dân có hiểu được không?|Mô hình 3D giúp người dân thấy quy hoạch ảnh hưởng thế nào tới nhà, đất của mình."], "pj": ["Khu đô thị Dung Quất|Bản đồ địa hình làm nền quy hoạch giai đoạn 1", "Xã Lam Thành, Nghệ An|Chồng quy hoạch chung, phân khu lên hiện trạng 3D"], "x": [1, 11, 9, 10]}, {"id": 8, "g": 3, "n": "Thiết kế thi công, phá dỡ", "t": "Hồ sơ thiết kế, phương án phá dỡ và khối lượng sát thực tế từ hiện trạng UAV", "pitch": "Thiết kế thi công và phương án phá dỡ sai khối lượng là phát sinh chi phí, chậm tiến độ. VDCD khảo sát hiện trạng bằng UAV, tính khối lượng đào đắp, phá dỡ trên mô hình 3D, lập hồ sơ thiết kế sát công trường.", "pain": ["Sai khối lượng|Phát sinh chi phí khi thi công.", "Hiện trạng phức tạp|Khó đo công trình cũ, địa hình dốc.", "Rủi ro an toàn phá dỡ|Thiếu số liệu để lập phương án an toàn."], "out": ["Hồ sơ hiện trạng|2D, 3D, mặt cắt", "Khối lượng đào đắp|Từ bề mặt 3D", "Phương án phá dỡ|Trình tự, biện pháp", "Hồ sơ thiết kế|Bản vẽ thi công", "Mô hình kiểm tra|Trước khi thi công", "Dự toán|Theo khối lượng thực"], "st": ["Khảo sát hiện trạng", "Dựng 3D, mặt cắt", "Tính khối lượng", "Thiết kế, phương án", "Lập dự toán", "Thẩm tra, bàn giao"], "dif": ["Khối lượng từ bề mặt thật|Tính đào đắp trên hàng triệu điểm đo, sát thực tế.", "Đo nơi khó tiếp cận|Công trình cũ, mái cao, sườn dốc đo từ trên không.", "Kiểm tra trước khi làm|Xem phương án trên mô hình 3D trước khi thi công."], "law": [["LXD", "Khung pháp lý mới cho khảo sát, thiết kế, thi công từ 01/7/2026."], ["ND217", "Hướng dẫn quản lý hoạt động xây dựng, áp dụng BIM, công nghệ số."]], "pr": ["Theo dự án", "Theo quy mô công trình và khối lượng hồ sơ.", "Khảo sát hiện trạng UAV tính theo ha."], "qa": ["Đã có bản vẽ cũ.|Bản vẽ cũ thường khác hiện trạng; VDCD đo lại để tránh phát sinh khi thi công.", "Mất bao lâu?|Khâu khảo sát hiện trạng nhanh hơn nhiều so với đo thủ công; tiến độ thiết kế chốt theo hồ sơ.", "Thêm chi phí khảo sát?|Chi phí khảo sát nhỏ so với phát sinh do sai khối lượng khi thi công."], "pj": ["Khu đô thị Dung Quất|Tính khối lượng đào lấp từ bản đồ địa hình", "Tuyến đường 5 km, Đắk Nông|Mặt cắt các tuyến; tách lớp đất, lớp cây"], "x": [1, 10, 4, 9]}, {"id": 9, "g": 3, "n": "Giải phóng mặt bằng", "t": "Đo đạc, kiểm đếm trên ảnh 3D, hồ sơ bồi thường minh bạch", "pitch": "GPMB là nút thắt lớn nhất của nhiều dự án. VDCD bay UAV chốt hiện trạng từng thửa, từng công trình tại một thời điểm, kiểm đếm và quy chủ trên ảnh 3D, giúp hồ sơ bồi thường nhanh, minh bạch, người dân dễ đồng thuận.", "pain": ["Kiểm đếm chậm|Đo từng hộ, gặp dân nhiều lần.", "Khiếu nại, tranh chấp|Số liệu đo bị nghi ngờ.", "Hiện trạng thay đổi|Phát sinh công trình mới sau thông báo thu hồi."], "out": ["Ảnh hiện trạng|Tại thời điểm thu hồi", "Kiểm đếm công trình|Diện tích, kết cấu", "Đếm cây, tài sản|Trên ảnh độ phân giải cao", "Trích đo thửa đất|Diện tích, ranh giới", "Mô hình 3D|Lưu bằng chứng", "Bản mô tả thửa|Theo mẫu của tỉnh"], "st": ["Bay chụp chốt hiện trạng", "Bóc ranh thửa, công trình", "Đối soát với dân", "Bản mô tả, ký tại chỗ", "Lập hồ sơ bồi thường", "Lưu trữ, tra cứu"], "dif": ["Chốt hiện trạng có thời điểm|Ảnh 3D ghi nhận đúng thời điểm, hạn chế phát sinh sau thông báo.", "Ký tại chỗ|Vẽ ranh, xuất bản mô tả thửa theo mẫu của tỉnh, ký ngay tại hiện trường.", "Trực quan, dễ đồng thuận|Người dân thấy nhà, đất của mình trên ảnh, giảm tranh cãi."], "law": [["LDD", "Quy định thu hồi đất, bồi thường, hỗ trợ, tái định cư."], ["ND88", "Hướng dẫn bồi thường, hỗ trợ, tái định cư khi Nhà nước thu hồi đất."], ["DDBD", "Số liệu đo đạc làm đúng quy định, theo quy chuẩn."]], "pr": ["Theo ha hoặc theo hộ", "Theo diện tích thu hồi, số hộ, số công trình.", "Kết hợp bản đồ địa chính để tối ưu chi phí."], "qa": ["Dân không chịu ký.|Ảnh 3D giúp dân thấy rõ phần đất, nhà của mình; trường hợp tranh chấp được khoanh vùng xử lý riêng.", "Kết quả có giá trị pháp lý?|Số liệu theo hệ VN-2000, trích đo theo mẫu của tỉnh; cơ quan có thẩm quyền xác nhận theo quy định.", "Nhiều hộ, tiến độ gấp.|Một lần bay ghi nhận cả khu vực; chia nhiều đội đối soát song song."], "pj": ["Xã Bình Minh, Ninh Bình|Quy chủ trên 3D, chỉ một lần gặp dân", "Thí điểm Bình Định|Vẽ móng nhà trên 3D, hiển thị ngay trên 2D; đo mép nhà"], "x": [2, 1, 8, 6]}, {"id": 10, "g": 3, "n": "Dịch vụ BIM", "t": "Đáp ứng NĐ 217/2026: BIM từ giai đoạn lập dự án, Scan to BIM công trình hiện hữu", "pitch": "Từ 01/7/2026, công trình xây mới từ cấp II trở lên phải áp dụng BIM ngay từ giai đoạn lập báo cáo nghiên cứu khả thi. VDCD dựng mô hình BIM trên dữ liệu hiện trạng thật, cả Scan to BIM cho công trình cũ, giúp chủ đầu tư đủ hồ sơ, giảm xung đột thiết kế.", "pain": ["Bắt buộc nhưng thiếu người|Thiếu nhân lực BIM từ chủ đầu tư đến nhà thầu.", "Xung đột thiết kế|Phát hiện muộn, sửa chữa tốn kém.", "Công trình cũ không có dữ liệu|Không có bản vẽ để cải tạo, mở rộng."], "out": ["Mô hình BIM|Kiến trúc, kết cấu, MEP", "Scan to BIM|Từ đám mây điểm", "Phát hiện xung đột|Trước thi công", "Tệp BIM thẩm định|Theo NĐ 217/2026", "Kế hoạch BIM|Quy trình cho dự án", "Bóc khối lượng|Từ mô hình"], "st": ["Xác định yêu cầu BIM", "Khảo sát, quét hiện trạng", "Dựng mô hình", "Kiểm tra xung đột", "Xuất hồ sơ, khối lượng", "Bàn giao, đào tạo"], "dif": ["BIM trên hiện trạng thật|Kết hợp UAV và quét hiện trạng để mô hình khớp công trường.", "Scan to BIM công trình khó|Dựng được kết cấu phức tạp, khó tiếp cận.", "Đào tạo kèm bàn giao|Đội ngũ chủ đầu tư được hướng dẫn khai thác mô hình."], "law": [["ND217", "Công trình xây mới cấp II trở lên áp dụng BIM từ giai đoạn lập dự án."], ["LXD", "Khung pháp lý mới cho hoạt động xây dựng từ 01/7/2026."]], "pr": ["Theo dự án", "Theo cấp công trình, diện tích sàn, mức chi tiết mô hình.", "Scan to BIM tính theo khối lượng quét."], "qa": ["Dự án nhỏ có cần BIM?|Công trình ngoài diện bắt buộc vẫn được khuyến khích áp dụng; VDCD tư vấn mức BIM phù hợp ngân sách.", "Đội ngũ chưa dùng BIM.|VDCD bàn giao kèm đào tạo, hỗ trợ trong quá trình thẩm định, thi công.", "BIM tốn kém.|Phát hiện xung đột sớm giúp tránh sửa chữa, phát sinh khi thi công."], "pj": ["Nhiệt điện Hòa Phát|Scan to BIM lò thép đắp tay sâu khoảng 56–57 m, phục vụ nghiệm thu"], "x": [8, 1, 4, 11]}, {"id": 11, "g": 3, "n": "Sa bàn ảo", "t": "Mô hình số tương tác cho quy hoạch, xúc tiến đầu tư và trưng bày dự án", "pitch": "Sa bàn vật lý đắt, khó cập nhật, không mang đi được. Sa bàn ảo của VDCD dựng trên tọa độ VN-2000 và dữ liệu hiện trạng thật, tích hợp quy hoạch, văn bản pháp lý, hướng nắng, liên kết vùng; trình chiếu tại hội nghị hoặc gửi link.", "pain": ["Sa bàn vật lý khó cập nhật|Quy hoạch đổi là phải làm lại.", "Nhà đầu tư ở xa|Không đến được thực địa.", "Quy hoạch khó hiểu|Bản vẽ kỹ thuật khó truyền đạt."], "out": ["Mô hình 3D tương tác|Xoay, phóng, đổi góc", "Văn bản pháp lý|Gắn theo khu vực", "Hướng nắng|Mô phỏng theo giờ", "Lớp quy hoạch|Bật, tắt từng lớp", "Trình chiếu, link|Màn lớn hoặc web", "Liên kết vùng|Giao thông, hạ tầng"], "st": ["Thu thập quy hoạch", "Bay chụp hiện trạng", "Dựng mô hình 3D", "Tích hợp dữ liệu", "Thiết kế tương tác", "Lắp đặt, bàn giao"], "dif": ["Đúng tọa độ, đúng hiện trạng|Dựng trên dữ liệu UAV, hệ VN-2000.", "Cập nhật được|Thay lớp quy hoạch mà không làm lại mô hình.", "Mang đi mọi nơi|Trình chiếu màn lớn, máy tính bảng hoặc gửi link."], "law": [["LQH", "Quy hoạch phải công bố công khai chậm nhất 15 ngày sau khi phê duyệt."], ["NQ57", "Đột phá phát triển KHCN, đổi mới sáng tạo và chuyển đổi số quốc gia."]], "pr": ["Theo dự án", "Theo diện tích mô hình, số lớp dữ liệu, thiết bị trình chiếu.", "Có phí cập nhật khi quy hoạch thay đổi."], "qa": ["Sa bàn vật lý trực quan hơn.|Sa bàn ảo kết hợp màn hình lớn, cảm ứng; cập nhật nhanh, chi phí lâu dài thấp hơn.", "Dùng ở sự kiện được không?|Trình chiếu màn lớn tại hội nghị, triển lãm; khách xem lại qua link.", "Dữ liệu quy hoạch có bị lộ?|Chỉ hiển thị lớp được phép công bố; phân quyền với lớp nội bộ."], "pj": [], "x": [3, 7, 4, 10]}, {"id": 12, "g": 4, "n": "Bản đồ số nhà – công trình", "t": "Vị trí, diện tích, phân loại từng nhà; sẵn sàng liên kết mã định danh địa điểm", "pitch": "Từ 01/9/2026, mỗi thửa đất, công trình có mã định danh địa điểm 12 số. VDCD dùng ảnh UAV và AI để xác định vị trí, diện tích, phân loại từng nhà, đánh số nhà tự động, tạo dữ liệu nền cho xã quản lý cư dân, xây dựng.", "pain": ["Không rõ có bao nhiêu nhà|Số liệu thống kê lệch thực tế.", "Số nhà lộn xộn|Thiếu, trùng, khó tìm địa chỉ.", "Dữ liệu không gắn vị trí|Khó liên kết với định danh địa điểm."], "out": ["Vị trí từng nhà|Tọa độ VN-2000", "Phân loại công trình|Nhà ở, công cộng", "Đánh số nhà tự động|Theo tuyến đường", "Diện tích mái|Từ ảnh và 3D", "Dữ liệu chuẩn|Sẵn sàng liên kết mã", "Thống kê thôn, xã|Bản đồ mật độ"], "st": ["Bay chụp hoặc dùng ảnh sẵn", "AI nhận diện nhà", "Kiểm tra mẫu thủ công", "Gán thuộc tính, số nhà", "Đối soát với xã", "Bàn giao dữ liệu"], "dif": ["Dùng lại ảnh đã bay|Tận dụng dữ liệu từ địa chính, giám sát; không cần bay riêng.", "Đánh số nhà tự động|AI gợi ý số nhà theo tuyến đường, cán bộ rà soát.", "Gắn với thửa đất|Liên kết nhà với ranh thửa địa chính trong cùng hệ tọa độ."], "law": [["ND326", "Từ 01/9/2026, thửa đất, công trình có mã định danh địa điểm 12 số."], ["LDL", "Dữ liệu phải thu thập, cập nhật chính xác, có tính kế thừa."]], "pr": ["Theo xã hoặc theo công trình", "Gói thống kê nhanh hoặc dữ liệu chi tiết từng công trình.", "Ưu đãi khi đã dùng bản đồ địa chính hoặc giám sát."], "qa": ["AI đếm nhà có chính xác?|Kết quả AI được kiểm tra mẫu thủ công và đối soát với xã trước khi bàn giao.", "Mã định danh do Công an cấp.|VDCD cung cấp dữ liệu vị trí, thuộc tính chính xác làm đầu vào; cấp mã theo quy định của cơ quan có thẩm quyền.", "Xã đã có danh sách hộ.|Danh sách chưa gắn vị trí; bản đồ số giúp tìm, thống kê, kiểm tra ngay trên bản đồ."], "pj": ["Hoàn Long, Hưng Yên|Đánh số nhà, mã định danh nhà, CSDL đất đai", "Thí điểm Tây Sơn, Bình Định|Đánh số nhà tự động, tìm theo số nhà, họ tên"], "x": [2, 13, 6]}, {"id": 13, "g": 4, "n": "Bản đồ số phường, xã", "t": "Một màn hình quản lý đất đai, cư dân, hạ tầng, xây dựng, rừng, an ninh", "pitch": "Xã, phường đang nhận thêm nhiều nhiệm vụ nhưng dữ liệu rời rạc. Bản đồ số của VDCD đưa đất đai, cư dân, hạ tầng, xây dựng, rừng, an ninh lên một nền 3D; cán bộ tra cứu, đo đạc, giao việc ngay trên điện thoại, máy tính.", "pain": ["Dữ liệu rời rạc|Mỗi lĩnh vực một sổ, một file.", "Thiếu người, nhiều việc|Sau sắp xếp, xã gánh thêm nhiệm vụ.", "Khó chỉ đạo|Lãnh đạo thiếu bức tranh hiện trạng."], "out": ["Quản lý đất đai|Loại đất, vị trí, diện tích", "Quản lý hạ tầng|Đường, công trình", "Quản lý xây dựng|Tường địa chính 3D", "Quản lý cư dân|Theo thửa, số nhà", "An ninh, thiên tai|Điểm theo dõi, ngập lụt", "Quản lý rừng|Thống kê cây"], "st": ["Khảo sát nhu cầu", "Bay chụp nền 2D, 3D", "Tích hợp dữ liệu xã", "Cấu hình phân hệ", "Đào tạo cán bộ", "Vận hành, cập nhật"], "dif": ["Nền 3D thật|Cán bộ thấy hiện trạng, không chỉ bản đồ ký hiệu.", "Nhiều lĩnh vực, một nền tảng|Đất đai, cư dân, hạ tầng, an ninh trên cùng hệ tọa độ.", "Dễ dùng|Đơn giản để cán bộ và người dân xem là hiểu."], "law": [["NQ57", "Thực hiện chuyển đổi số trong cả hệ thống chính trị."], ["LDL", "Dữ liệu phải thu thập, cập nhật chính xác, có tính kế thừa."], ["ND326", "Từ 01/9/2026, thửa đất, công trình có mã định danh 12 số."]], "pr": ["Thuê bao năm theo xã", "Gồm nền bản đồ, phần mềm, cập nhật dữ liệu.", "Bay cập nhật nền theo chu kỳ thỏa thuận."], "qa": ["Xã đã có phần mềm của tỉnh.|Bản đồ số bổ sung lớp không gian cho phần mềm sẵn có, không thay thế.", "Cán bộ lớn tuổi khó dùng.|Giao diện như bản đồ điện thoại; VDCD đào tạo tại xã.", "Ngân sách xã hạn chế.|Thuê bao theo năm, có thể đề xuất trong chương trình chuyển đổi số của tỉnh."], "pj": ["Thí điểm Tây Sơn, Bình Định|Mô hình quản lý cho một xã trên nền 3D", "Xã Liêm Hà, Ninh Bình|Nền tảng bản đồ 3D cấp xã", "Tiên Long, Quảng Ninh|Mô phỏng ngập lụt"], "x": [12, 6, 2]}, {"id": 14, "g": 4, "n": "Phần mềm CSDL chuyên ngành", "t": "CSDL nông nghiệp, lâm nghiệp, khoáng sản từ số liệu đo thật, đúng chuẩn của Bộ", "pitch": "Số liệu ngành nông, lâm, khoáng sản nhiều nơi vẫn ghi sổ, lệch với thực tế. VDCD xây CSDL chuyên ngành từ dữ liệu đo đạc UAV, AI đếm cây, tính diện tích, theo chuẩn dữ liệu của Bộ và cập nhật định kỳ.", "pain": ["Sổ sách lệch thực tế|Diện tích ghi sổ khác hiện trường.", "Kiểm đếm thủ công|Đếm cây, đo diện tích mất nhiều tháng.", "Chưa đúng chuẩn Bộ|Khó kết nối, chia sẻ dữ liệu."], "out": ["CSDL không gian|Theo chuẩn của Bộ", "Diện tích|Canh tác, rừng", "Scan 3D cây|Chiều cao, tán", "Đếm cây bằng AI|Theo gốc, theo loài", "Báo cáo định kỳ|Tự động", "Phần mềm tra cứu|Web, điện thoại"], "st": ["Khảo sát yêu cầu", "Bay chụp, quét", "AI đếm, phân loại", "Kiểm chứng thủ công", "Xây CSDL", "Bàn giao phần mềm"], "dif": ["Số liệu đo thật|Diện tích, số cây từ dữ liệu đo, không từ sổ sách.", "AI đếm cây|Tách gốc khỏi tán, đếm từng cây, kết hợp kiểm chứng thủ công.", "Đúng chuẩn dữ liệu|Theo kiến trúc dữ liệu ngành, sẵn sàng kết nối."], "law": [["LDL", "Dữ liệu phải thu thập, cập nhật chính xác, có tính kế thừa."], ["TT43", "Quy định kiến trúc dữ liệu ngành lâm nghiệp."], ["LKS", "Khai thác khoáng sản đúng khu vực, ranh giới được cấp phép."]], "pr": ["Theo dự án", "Theo diện tích, số lớp dữ liệu, số người dùng.", "Phí cập nhật, bay định kỳ theo năm."], "qa": ["AI đếm cây có tin được?|Kết hợp đo đếm thủ công để kiểm chứng khi nghiệm thu.", "Đã có phần mềm của Bộ.|VDCD xây dữ liệu đúng chuẩn để đưa vào hệ thống của Bộ, của tỉnh.", "Rừng rậm có bay được?|Dùng LiDAR xuyên tán khi cần, đo được nền đất và gốc cây."], "pj": ["Sơn Trà|Đếm cây trong 2 tuần", "Đường tùng Yên Tử|Đếm cây, vẽ từng gốc rễ phục vụ bảo tồn", "Măng Đen|Tìm cây gụ hương, scan 3D cây"], "x": [5, 13, 3]}, {"id": 15, "g": 4, "n": "Số hóa di tích 3D", "t": "Quét 3D hiện trạng, không chạm vào di tích: lập hồ sơ, tu bổ và quảng bá", "pitch": "Di tích xuống cấp từng ngày, và đến 2030 mọi di tích quốc gia đặc biệt phải được số hóa. VDCD bay UAV kết hợp quét 3D laser, không chạm vào di tích, dựng bản sao số đo được tới milimet. Bàn giao bản vẽ hiện trạng, bản đồ khoanh vùng và tour VR360, dùng ngay cho hồ sơ, tu bổ và quảng bá.", "pain": ["Hồ sơ giấy, bản vẽ tay|Thiếu số đo chính xác khi cần tu bổ, phục dựng.", "Di tích xuống cấp từng ngày|Không có bản gốc số để đối chiếu khi hư hại.", "Hạn số hóa đến 2030|100% di tích quốc gia đặc biệt phải số hóa, trong khi thiếu người làm công nghệ."], "out": ["Mô hình 3D nguyên trạng|Bản sao số, xoay mọi góc nhìn", "Bản vẽ hiện trạng|Mặt bằng, mặt đứng, mặt cắt", "Bản đồ khu di tích|Tỷ lệ 1/500, khoanh vùng bảo vệ", "Đám mây điểm|Dữ liệu gốc, lưu trữ lâu dài", "Tour tham quan VR360|Xem trực tuyến trên điện thoại", "Dữ liệu CSDL di sản|Sẵn sàng theo NĐ 308/2025"], "st": ["Khảo sát, xin phép bay", "Bay UAV toàn khu", "Quét 3D laser từng hạng mục", "Dựng mô hình 3D", "Xuất bản vẽ, bản đồ", "Kiểm tra, bàn giao"], "dif": ["Không xâm lấn|Quét từ xa, không tiếp xúc, không dựng giàn giáo lên di tích.", "Một lần quét, nhiều việc|Cùng bộ dữ liệu cho hồ sơ, tu bổ, trưng bày, VR360, in 3D sa bàn.", "Chính xác tới milimet|Mô hình 3D đo trực tiếp được, sai số khoảng 2 mm (dự án Ponagar)."], "law": [["LDS,ND308", "Từ 15/01/2026 có CSDL quốc gia về di sản; số hóa không được làm tổn hại tính nguyên gốc. Quét không tiếp xúc đáp ứng đúng yêu cầu này."], ["QD2026", "Đến 2030, 100% di tích quốc gia đặc biệt, bảo vật quốc gia được số hóa và ứng dụng trên nền tảng số."], ["ND288", "Bay đúng quy định: thiết bị đăng ký, phi công có giấy phép, xin phép bay trước."]], "pr": ["Báo giá sau khảo sát", "Chưa có đơn giá thị trường công bố cho số hóa di tích.", "Tính theo quy mô di tích (diện tích khu, số hạng mục) và mức chi tiết; cộng thêm khi cần bản vẽ mặt đứng, mặt cắt, VR360, in 3D sa bàn.", "VDCD bán dữ liệu đạt nghiệm thu, không bán giờ quét."], "qa": ["Chụp ảnh, đo tay là đủ rồi.|Đo tay chỉ lấy vài kích thước. Quét 3D lưu toàn bộ hiện trạng, cần số đo nào lấy lại trên mô hình.", "Quét có ảnh hưởng tới di tích không?|Không. Quét từ xa, không tiếp xúc, không dựng giàn giáo, giữ nguyên gốc di tích.", "Khu di tích có xin bay được không?|VDCD lo hồ sơ cấp phép theo NĐ 288 và tính sẵn thời gian xin phép vào tiến độ."], "pj": ["Tháp Bà Ponagar, Nha Trang · 2024|Scan 3D hiện trạng; bản đồ 2D, 3D và bản vẽ tỷ lệ 1/500; tour tham quan VR360; in 3D sa bàn từ dữ liệu quét"], "x": [16, 17, 11, 18]}, {"id": 16, "g": 4, "n": "Bảo tàng số hóa", "t": "Lưu giữ hiện vật, kết nối tri thức, lan tỏa giá trị di sản", "pitch": "VDCD số hóa không gian, hiện vật và tư liệu bảo tàng, tổ chức thành dữ liệu số có thể tra cứu và khai thác. Từ lưu giữ đến trưng bày tương tác, cùng một nguồn tư liệu phục vụ bảo tồn, giáo dục và truyền thông.", "pain": ["Tư liệu phân tán|Ảnh, hồ sơ và thông tin hiện vật khó tra cứu.", "Thiếu bản sao số|Khó ghi lại hiện trạng để đối chiếu về sau.", "Trưng bày ít tương tác|Giá trị hiện vật chưa tiếp cận rộng công chúng."], "out": ["Dữ liệu không gian|Quét 3D theo phạm vi", "Hiện vật số|Mô hình 3D tương tác", "Hồ sơ hiện vật|Thông tin gắn tư liệu", "Bộ tư liệu số|Ảnh, video, âm thanh", "Trưng bày số|Khai thác trên web", "Tài liệu sử dụng|Hướng dẫn bàn giao"], "st": ["Chốt danh mục", "Khảo sát, thu thập", "Quét, chụp 3D", "Chuẩn hóa dữ liệu", "Duyệt trưng bày", "Bàn giao, hướng dẫn"], "dif": ["Không gian và hiện vật|Kết hợp scan 3D không gian với mô hình hiện vật có tương tác.", "Dữ liệu gắn câu chuyện|Liên kết mô hình với tư liệu, hình ảnh và nội dung được đơn vị duyệt.", "Mở rộng khai thác|Dữ liệu số làm nền cho tour ảo, giáo dục và truyền thông di sản."], "law": [["VB51", "Số hóa cần gắn với quản lý, bảo vệ và phát huy giá trị di sản."], ["QD2026b", "Đề xuất danh mục số hóa theo Chương trình số hóa di sản 2021–2030."]], "pr": ["Theo phạm vi số hóa – báo giá sau khảo sát", "Không gian: diện tích và mức độ phức tạp.", "Hiện vật: số lượng, kích thước, chi tiết cần ghi nhận.", "Tách chi phí nội dung, phần mềm và lưu trữ."], "qa": ["Khác tour tham quan ảo ở đâu?|Trọng tâm là tạo dữ liệu số của không gian, hiện vật và tư liệu; tour ảo là một cách khai thác dữ liệu đó.", "Có cần số hóa cả bảo tàng ngay?|Có thể đề xuất làm trước bộ sưu tập hoặc khu trưng bày ưu tiên, rồi mở rộng theo nhu cầu.", "Ai duyệt thông tin hiện vật?|Đơn vị quản lý cung cấp, kiểm duyệt nội dung; chốt danh mục, chất lượng và định dạng bàn giao trước khi làm."], "pj": ["Bảo tàng Ninh Thuận|Scan 3D bảo tàng", "Bảo tàng Bạc Liêu|Scan 3D bảo tàng"], "x": [17, 15]}, {"id": 17, "g": 4, "n": "Tham quan ảo VR360", "t": "Đưa không gian thật đến người xem ở bất cứ đâu, thuyết minh đa ngôn ngữ", "pitch": "VDCD xây dựng tour 360° và không gian 3D tương tác để khách khám phá từ xa. Hình ảnh, câu chuyện và thuyết minh được đặt ngay tại điểm xem, giúp hiểu không gian trước chuyến đi và mở rộng khả năng tiếp cận.", "pain": ["Khách khó hình dung|Ảnh rời không cho thấy toàn bộ không gian.", "Giới hạn khoảng cách|Người ở xa khó tiếp cận điểm đến.", "Thiếu mạch trải nghiệm|Hình ảnh, thuyết minh và tư liệu tách rời."], "out": ["Ảnh 360° / 3D|Theo tuyến được duyệt", "Tour liên kết|Di chuyển giữa điểm xem", "Điểm tương tác|Mở tư liệu, hiện vật", "Thuyết minh|Nội dung theo lựa chọn", "Trang trải nghiệm|Xem bằng trình duyệt", "Hướng dẫn vận hành|Bàn giao cách sử dụng"], "st": ["Chốt tuyến tour", "Khảo sát điểm chụp", "Chụp, quét dữ liệu", "Dựng tour, gắn nội dung", "Kiểm thử, duyệt", "Xuất bản, bàn giao"], "dif": ["Kết hợp nhiều lớp nội dung|Không gian 360°/3D gắn với ảnh, video, thông tin hiện vật và lịch sử.", "Thuyết minh và ngôn ngữ|Lựa chọn nội dung giọng nói, đa ngôn ngữ theo phạm vi đã thống nhất.", "Khai thác trên môi trường số|Nền tảng web giúp giới thiệu di sản, hỗ trợ truyền thông và giáo dục."], "law": [["VB51", "Tour di sản phải dùng tư liệu và nội dung được đơn vị quản lý cho phép."], ["LDLich", "Trải nghiệm số hỗ trợ giới thiệu tài nguyên và sản phẩm du lịch."]], "pr": ["Theo tuyến và điểm xem – chốt cấu hình trước báo giá", "Số điểm chụp, khu vực và mức độ liên kết.", "Nội dung tương tác, thuyết minh, ngôn ngữ.", "Tách lưu trữ, duy trì và cập nhật nội dung."], "qa": ["Người xem có bắt buộc dùng kính VR?|Có thể tham quan bằng trình duyệt trên máy tính hoặc điện thoại; kính VR là hạng mục riêng nếu có yêu cầu.", "Có thêm thuyết minh, nhiều ngôn ngữ?|Có trong hướng giải pháp của VDCD; cần chốt kịch bản, bản dịch, giọng đọc và số ngôn ngữ.", "Thay đổi trưng bày có phải làm lại hết?|Khảo sát phần thay đổi để xác định điểm cần chụp lại; phạm vi cập nhật và duy trì được thỏa thuận riêng."], "pj": ["Bảo tàng Tố Hữu|Tour 360°", "Bảo tàng Hồ Chí Minh|Virtual tour có hướng dẫn giọng nói"], "x": [16, 18]}, {"id": 18, "g": 4, "n": "Du lịch thông minh", "t": "Kết nối dữ liệu điểm đến, trải nghiệm và điều hành", "pitch": "VDCD đề xuất kết nối bản đồ số, dữ liệu điểm đến, trải nghiệm số và bảng điều hành trong một hệ sinh thái. Du khách dễ tìm thông tin, cơ quan quản lý có dữ liệu tổng hợp để theo dõi hoạt động và phát triển du lịch.", "pain": ["Dữ liệu rời rạc|Điểm đến, di tích và dịch vụ thiếu liên kết.", "Du khách khó tìm tin|Thông tin, tuyến đi nằm ở nhiều nguồn.", "Điều hành thiếu dữ liệu|Khó tổng hợp, phân tích và theo dõi xu hướng."], "out": ["Bản đồ du lịch|Điểm đến, tuyến, dịch vụ", "Cơ sở dữ liệu|Di tích và doanh nghiệp", "Cổng / app du lịch|Tra cứu, gợi ý hành trình", "Trải nghiệm số|Kết nối VR, thuyết minh", "Bảng điều hành|Chỉ số từ dữ liệu có sẵn", "Hạ tầng dữ liệu|Lưu trữ và tích hợp"], "st": ["Chốt mục tiêu", "Kiểm kê dữ liệu", "Thiết kế kết nối", "Xây dựng, tích hợp", "Thí điểm, đánh giá", "Bàn giao, vận hành"], "dif": ["Nền dữ liệu không gian|GIS liên kết vị trí điểm đến với thông tin văn hóa, lịch sử và dịch vụ.", "Kết nối quản lý, trải nghiệm|Từ số hóa di sản đến bản đồ, cổng thông tin và bảng điều hành.", "Hạ tầng cho nhiều nguồn|Hướng kết nối dữ liệu di sản, điểm đến, doanh nghiệp và truyền thông."], "law": [["LDLich", "Tổ chức dữ liệu để phục vụ quản lý tài nguyên và phát triển sản phẩm du lịch."], ["QD2026b", "Liên kết dữ liệu di sản đã số hóa với khai thác, quảng bá du lịch."]], "pr": ["Theo phân hệ triển khai – báo giá theo giai đoạn", "Số điểm đến, lớp dữ liệu và nguồn tích hợp.", "Phân hệ bản đồ, cổng/app, bảng điều hành.", "Tách hạ tầng, làm sạch dữ liệu và vận hành."], "qa": ["Có cần thay hệ thống đang sử dụng?|Khảo sát hệ thống, định dạng và quyền truy cập trước; ưu tiên phương án kết nối nếu đáp ứng yêu cầu kỹ thuật.", "Có ngay dữ liệu khách, doanh thu?|Chỉ hiển thị khi có nguồn hợp lệ và cơ chế cập nhật. Dữ liệu thời gian thực phụ thuộc từng hệ thống kết nối.", "Có thể bắt đầu bằng một phần nhỏ?|Có thể đề xuất thí điểm bản đồ và dữ liệu điểm đến, sau đó bổ sung trải nghiệm số và bảng điều hành."], "pj": [], "x": [17, 15]}];
+const MAP=[["UBND xã, phường", [2, 6, 12, 13, 9], "Bản đồ số phường, xã"], ["Sở NN&MT, VP Đăng ký đất đai", [2, 5, 14, 6], "Bản đồ địa chính"], ["Sở Xây dựng", [6, 7, 10, 11, 12], "Theo dõi biến động đô thị"], ["Ban QLDA, chủ đầu tư hạ tầng", [1, 8, 9, 10, 4], "Bản đồ địa hình"], ["Chủ đầu tư BĐS, KCN, resort", [1, 7, 11, 4], "Sa bàn ảo"], ["Doanh nghiệp khai thác mỏ, VLXD", [5, 1, 14], "Giám sát mỏ"], ["Kiểm lâm, nông trường, ban quản lý rừng", [14, 3], "Phần mềm CSDL chuyên ngành"], ["Ban quản lý di tích, Sở VHTTDL", [15, 16, 17, 18], "Số hóa di tích 3D"], ["Bảo tàng, nhà lưu niệm, trường học", [16, 17], "Bảo tàng số hóa"], ["Cơ quan, doanh nghiệp du lịch", [18, 17, 11], "Du lịch thông minh"], ["Lãnh đạo tỉnh, UBND tỉnh", [13, 11, 3, 6], "Bản đồ nền 2D, 3D"]];
+const FIX=[[0, "tool", "Trong mỗi thẻ giải pháp của cẩm nang, tài liệu nào được dùng để GỬI CHO KHÁCH HÀNG?", "Slide trình bày khách hàng", ["Thẻ sản phẩm PDF (nội bộ)", "Bảng cách tính giá (nội bộ)", "Ảnh chụp màn hình thẻ giải pháp"], "Slide trình bày dùng cho khách; thẻ sản phẩm PDF và cách tính giá chỉ lưu hành nội bộ.", 0], [0, "tool", "Thông tin “Cách tính giá” trong cẩm nang được dùng thế nào?", "Chỉ để định hướng trao đổi, không gửi nguyên văn cho khách", ["Gửi nguyên văn cho khách để báo giá nhanh", "Là bảng giá chính thức đã được phê duyệt", "Chỉ áp dụng cho khách là doanh nghiệp tư nhân"], "Cẩm nang ghi rõ: thông tin giá chỉ để tham khảo nội bộ, không gửi nguyên văn cho khách.", 0], [0, "tool", "Cẩm nang hướng dẫn 3 bước trước mỗi buổi gặp khách theo thứ tự nào?", "Tìm giải pháp → Đọc thẻ sản phẩm → Lấy tài liệu", ["Lấy tài liệu → Tìm giải pháp → Đọc thẻ sản phẩm", "Gọi điện cho khách → Gửi báo giá → Hẹn lịch", "Xem video → Gửi thẻ PDF → Chốt giá"], "Ba bước: (1) tìm theo từ khóa hoặc lọc nhóm, (2) đọc thẻ sản phẩm, (3) lấy thẻ PDF nội bộ hoặc slide khách hàng.", 0], [0, "tool", "18 giải pháp trong cẩm nang được chia thành những nhóm nào?", "4 nhóm: Khảo sát số, Giám sát số, Thiết kế số, Chuyển đổi số", ["3 nhóm: Khảo sát số, Thiết kế số, Chuyển đổi số", "4 nhóm: Đo đạc, UAV, BIM, Di sản", "5 nhóm: Khảo sát số, Giám sát số, Thiết kế số, Chuyển đổi số, Du lịch số"], "Cẩm nang có 4 nhóm · 18 giải pháp.", 0], [0, "tool", "Cần tìm nhanh giải pháp cho khách là doanh nghiệp khai thác mỏ, cách nào nhanh nhất trên cẩm nang?", "Gõ từ khóa “mỏ” vào ô tìm kiếm hoặc dùng bảng Tra nhanh", ["Tải hết 18 thẻ PDF về rồi đọc lần lượt", "Mở kênh YouTube và xem lần lượt từng video", "Đề nghị khách gửi yêu cầu bằng văn bản trước"], "Ô tìm kiếm nhận từ khóa như “mỏ”, “BIM”, “di tích”, “xã”; bảng Tra nhanh gợi ý giải pháp theo nhóm khách hàng.", 5], [0, "tool", "Thư viện video trong cẩm nang giúp anh/chị làm gì?", "Xem video theo từng giải pháp và sao chép link gửi khách", ["Tải video về để đăng lại lên trang cá nhân", "Xem bảng giá của từng giải pháp", "Đăng ký tài khoản YouTube cho khách"], "Thư viện video xếp theo giải pháp; bấm để xem và sao chép link gửi khách.", 0], [1, "fact", "Bộ số liệu năng lực nào ĐÚNG theo cẩm nang (cập nhật 12/2026)?", "18 công ty thành viên · 1.536 cán bộ, nhân viên · 4 Trung tâm dữ liệu · 5 Trung tâm ĐMST cấp tỉnh", ["18 công ty thành viên · 700 cán bộ, nhân viên · 2 Trung tâm dữ liệu · 3 Trung tâm ĐMST cấp tỉnh", "15 công ty thành viên · 1.536 cán bộ, nhân viên · 4 Trung tâm dữ liệu · 10 Trung tâm ĐMST cấp tỉnh", "20 công ty thành viên · 2.000 cán bộ, nhân viên · 5 Trung tâm dữ liệu · 5 Trung tâm ĐMST cấp tỉnh"], "Số liệu ở đầu cẩm nang: 18 công ty thành viên, 1.536 cán bộ nhân viên, 4 Trung tâm dữ liệu, 5 Trung tâm ĐMST cấp tỉnh.", 0], [1, "fact", "Autotimelapse khác camera an ninh thông thường ở điểm nào?", "Xuất video timelapse, AI phân tích tiến độ, lưu trữ suốt dự án", ["Ghi hình liên tục 24/7 kèm âm thanh", "Nhận diện khuôn mặt công nhân ra vào", "Chỉ khác ở độ phân giải cao hơn"], "Camera an ninh không xuất timelapse, không phân tích tiến độ; VDCD có thể gắn AI lên camera sẵn có nếu phù hợp.", 4], [1, "fact", "Khách hỏi: “Xã đã có phần mềm của tỉnh rồi”. Bản đồ số phường, xã định vị thế nào?", "Bổ sung lớp không gian cho phần mềm sẵn có, không thay thế", ["Thay thế hoàn toàn phần mềm của tỉnh", "Chỉ dùng được khi bỏ phần mềm cũ", "Là phần mềm kế toán ngân sách xã"], "Bản đồ số bổ sung lớp không gian cho phần mềm sẵn có, không thay thế.", 13], [1, "fact", "Bản đồ số nhà – công trình tiết kiệm chi phí bay chụp nhờ điểm nào?", "Dùng lại ảnh đã bay từ địa chính, giám sát – không cần bay riêng", ["Dùng ảnh vệ tinh miễn phí thay cho UAV", "Người dân tự chụp ảnh nhà gửi lên", "Chỉ đếm nhà bằng số liệu thống kê có sẵn"], "Điểm khác biệt “Dùng lại ảnh đã bay”; có ưu đãi khi khách đã dùng bản đồ địa chính hoặc giám sát.", 12], [1, "fact", "Bảo tàng số hóa khác Tham quan ảo VR360 ở đâu?", "Trọng tâm là tạo dữ liệu số của không gian, hiện vật, tư liệu; tour ảo chỉ là một cách khai thác", ["Hai giải pháp giống hệt nhau, chỉ khác tên", "Bảo tàng số hóa bắt buộc dùng kính VR", "Tham quan ảo VR360 lưu trữ hồ sơ hiện vật chi tiết hơn"], "Mục câu hỏi thường gặp của giải pháp Bảo tàng số hóa.", 16], [1, "fact", "Người xem Tham quan ảo VR360 có bắt buộc dùng kính VR không?", "Không – xem bằng trình duyệt trên máy tính, điện thoại; kính VR là hạng mục riêng", ["Có – bắt buộc đeo kính VR, không xem được trên điện thoại", "Chỉ xem được tại màn hình đặt ở bảo tàng, không xem từ xa", "Phải cài ứng dụng riêng trên máy tính, không dùng trình duyệt"], "Tham quan bằng trình duyệt; kính VR là hạng mục riêng nếu khách yêu cầu.", 17], [2, "fact", "Bình đồ ảnh trong giải pháp Bản đồ địa hình có độ phân giải bao nhiêu?", "0,5–3 cm/điểm ảnh", ["5–10 cm/điểm ảnh", "10–30 cm/điểm ảnh", "0,05–0,3 mm/điểm ảnh"], "Đầu ra bàn giao: Bình đồ ảnh 0,5–3 cm/điểm ảnh.", 1], [2, "fact", "Bản đồ địa hình bằng UAV của VDCD bàn giao ở tỷ lệ nào?", "1:500 – 1:2.000", ["1:5.000 – 1:10.000", "1:10.000 – 1:25.000", "1:50.000 – 1:100.000"], "Đầu ra bàn giao: Bản đồ địa hình tỷ lệ 1:500–1:2.000.", 1], [2, "fact", "Giá bay chụp UAV tham chiếu thị trường (đơn vị tư nhân, Báo cáo thị trường UAV 14/11/2026) là bao nhiêu?", "50.000 – 350.000 đ/ha, chưa gồm biên tập bản đồ", ["500.000 – 1.500.000 đ/ha, đã gồm biên tập bản đồ", "5.000 – 20.000 đ/ha, đã gồm biên tập bản đồ", "2 – 5 triệu đ/ha, chưa gồm biên tập bản đồ"], "Thông tin nội bộ trong mục Cách tính giá của Bản đồ địa hình – không gửi nguyên văn cho khách.", 1], [2, "fact", "Câu nào thể hiện đúng nguyên tắc bán hàng của VDCD với dịch vụ UAV?", "VDCD bán kết quả đạt nghiệm thu, không bán giờ bay", ["VDCD tính giá theo giờ bay cho minh bạch", "VDCD luôn chào giá thấp nhất thị trường", "VDCD giao ảnh bay chụp, khách tự biên tập bản đồ"], "Nguyên tắc ghi trong mục Cách tính giá: bán kết quả đạt nghiệm thu, không bán giờ bay.", 1], [2, "fact", "Theo NĐ 326/2026/NĐ-CP, từ 01/9/2026 mỗi thửa đất, công trình có mã định danh địa điểm gồm bao nhiêu số?", "12 số", ["9 số", "10 số", "15 số"], "Từ 01/9/2026, thửa đất, công trình có mã định danh địa điểm 12 số.", 12], [2, "fact", "Theo NĐ 217/2026/NĐ-CP, công trình nào phải áp dụng BIM, từ giai đoạn nào?", "Công trình xây mới từ cấp II trở lên, ngay từ giai đoạn lập báo cáo nghiên cứu khả thi", ["Mọi công trình, bắt đầu từ giai đoạn thi công", "Chỉ công trình cấp đặc biệt, từ giai đoạn nghiệm thu", "Công trình cấp III trở xuống, từ thiết kế bản vẽ thi công"], "Câu chào của Dịch vụ BIM: từ 01/7/2026, công trình xây mới từ cấp II trở lên áp dụng BIM từ giai đoạn lập báo cáo nghiên cứu khả thi.", 10], [2, "fact", "Theo Quyết định 2026/QĐ-TTg, mục tiêu số hóa di sản đến năm 2030 là gì?", "100% di tích quốc gia đặc biệt, bảo vật quốc gia được số hóa", ["50% di tích cấp tỉnh được số hóa", "100% di tích các cấp được quét 3D laser", "100% bảo tàng công lập có tour VR360"], "Đến 2030, 100% di tích quốc gia đặc biệt, bảo vật quốc gia được số hóa và ứng dụng trên nền tảng số.", 15], [2, "fact", "Luật Quy hoạch đô thị và nông thôn 2024: quy hoạch phải công bố công khai chậm nhất bao lâu sau khi phê duyệt?", "15 ngày", ["7 ngày", "30 ngày", "45 ngày"], "Căn cứ pháp lý của Thiết kế quy hoạch và Sa bàn ảo.", 7], [2, "fact", "Mô hình 3D số hóa Tháp Bà Ponagar đạt sai số khoảng bao nhiêu?", "Khoảng 2 mm", ["Khoảng 2 cm", "Khoảng 20 cm", "Khoảng 0,02 mm"], "Điểm khác biệt “Chính xác tới milimet”: sai số khoảng 2 mm (dự án Ponagar).", 15], [2, "fact", "Tại xã Bình Minh (Ninh Bình), một đội đo đạc địa chính của VDCD làm được bao nhiêu trong một ngày?", "Khoảng 2.000 hộ, chỉ một lần gặp dân", ["Khoảng 200 hộ, gặp dân 3 lần", "Khoảng 500 hộ, gặp dân 2 lần", "Khoảng 10.000 hộ, không cần gặp dân"], "Dự án tiêu biểu của Bản đồ địa chính.", 2], [2, "fact", "Dự án Sơn Trà (Phần mềm CSDL chuyên ngành) đếm cây trong bao lâu?", "2 tuần", ["2 ngày", "2 tháng", "6 tháng"], "Dự án tiêu biểu: Sơn Trà – đếm cây trong 2 tuần.", 14], [2, "fact", "Scan to BIM tại Nhiệt điện Hòa Phát xử lý hạng mục nào?", "Lò thép đắp tay sâu khoảng 56–57 m, phục vụ nghiệm thu", ["Ống khói cao 200 m, phục vụ thiết kế mới", "Kho than 5 ha, phục vụ kiểm kê", "Băng tải 3 km, phục vụ bảo trì"], "Dự án tiêu biểu của Dịch vụ BIM.", 10], [2, "fact", "Khách hỏi: “Rừng rậm có bay được không?” – VDCD dùng công nghệ gì để đo được nền đất và gốc cây?", "LiDAR xuyên tán", ["Ảnh vệ tinh quang học", "Camera 360° đặt dưới mặt đất", "Toàn đạc điện tử đo từng gốc"], "Phần mềm CSDL chuyên ngành: dùng LiDAR xuyên tán khi cần.", 14], [2, "fact", "Với Giám sát mỏ, nếu doanh nghiệp muốn TỰ BAY, VDCD cung cấp gì?", "Nền tảng xử lý dữ liệu (gói thuê nền tảng)", ["Bán thiết bị UAV kèm phi công", "Không hỗ trợ, chỉ nhận làm trọn gói", "Chỉ làm hồ sơ xin phép bay"], "Điểm khác biệt “Linh hoạt cách làm”: doanh nghiệp tự bay, VDCD cung cấp nền tảng xử lý; hoặc VDCD làm trọn gói.", 5], [2, "fact", "Thiết bị truyền dẫn của Autotimelapse có đặc điểm gì?", "VDCD tự phát triển từ vi mạch, chủ động sửa chữa, nâng cấp", ["Nhập khẩu nguyên chiếc từ nước ngoài", "Thuê lại thiết bị của nhà mạng", "Dùng lại camera an ninh của khách"], "Điểm khác biệt “Tự phát triển thiết bị”.", 4], [2, "fact", "Số hóa di tích 3D đáp ứng yêu cầu “không làm tổn hại tính nguyên gốc” nhờ điểm nào?", "Quét từ xa, không tiếp xúc, không dựng giàn giáo lên di tích", ["Chụp cận cảnh bằng tay từng chi tiết", "Phủ lớp bảo vệ lên di tích trước khi quét", "Tháo từng cấu kiện ra để quét"], "Điểm khác biệt “Không xâm lấn” – đáp ứng Luật Di sản văn hóa và NĐ 308/2025.", 15], [2, "fact", "Sa bàn ảo: khi quy hoạch thay đổi thì xử lý thế nào?", "Thay lớp quy hoạch, không phải làm lại mô hình (có phí cập nhật)", ["Phải dựng lại toàn bộ mô hình", "Không cập nhật được, phải làm sa bàn mới", "Cập nhật miễn phí trọn đời"], "Điểm khác biệt “Cập nhật được”; mục Cách tính giá ghi có phí cập nhật khi quy hoạch thay đổi.", 11], [2, "fact", "Khung pháp lý mới của Luật Xây dựng 2025 áp dụng cho hoạt động xây dựng từ ngày nào (theo cẩm nang)?", "01/7/2026", ["01/01/2026", "01/9/2026", "15/01/2026"], "Căn cứ pháp lý của Autotimelapse, Thiết kế thi công, BIM, Theo dõi biến động đô thị.", 10]];
+
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,"0");
+const sp=s=>s.split("|");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const byId=id=>P.find(p=>p.id===id);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=(a,k)=>shuffle(a).slice(0,k);
+const rand=a=>a[Math.floor(Math.random()*a.length)];
+const gpUrl=id=>CFG.CAMNANG+(id?"#gp-"+pad(id):"");
+const LVN=["Vòng 1 · Trung bình","Vòng 2 · Khá","Vòng 3 · Khó"];
+const LVD=["Nhận diện giải pháp: câu chào, nhóm, đầu ra bàn giao, cách dùng cẩm nang.","Tình huống thật với khách hàng: chọn đúng giải pháp, xử lý phản đối, dự án minh chứng.","Căn cứ pháp lý, số liệu, cách tính giá, điểm khác biệt và giải pháp bán kèm."];
+const TY={pitch:"Câu chào 30 giây",group:"Nhóm giải pháp",tag:"Định vị giải pháp",out:"Đầu ra bàn giao",tool:"Sử dụng cẩm nang",map:"Tra nhanh khách hàng",qa:"Xử lý phản đối",pain:"Điểm nghẽn khách hàng",pj:"Dự án tiêu biểu",step:"Quy trình triển khai",law:"Căn cứ pháp lý",price:"Cách tính giá",dif:"Điểm khác biệt",cross:"Giải pháp bán kèm",open:"Mở đầu đúng giải pháp",fact:"Số liệu & sự thật"};
+const related=(a,b)=>a.x.includes(b.id)||b.x.includes(a.id);
+const others=(p,f)=>P.filter(o=>o.id!==p.id&&!related(p,o)&&(!f||f(o)));
+const nm=o=>o.n;
+const EQ=[["LDS","VB51","ND308"],["QD2026","QD2026b"],["DDBD","ND27","ND39"],["PKND","ND288"]];
+const eqOf=k=>(EQ.find(g=>g.includes(k))||[k]);
+
+/* ---------- NGÂN HÀNG CÂU HỎI ---------- */
+function mk(lv,ty,text,correct,dis,exp,gp){
+  dis=[...new Set(dis.filter(d=>d&&d!==correct))];
+  if(dis.length<3)return null;
+  const opts=shuffle([correct,...pick(dis,3)]);
+  return{lv,ty,text,opts,ans:opts.indexOf(correct),exp,gp:gp||0};
+}
+const MASK={4:["Autotimelapse"],9:["GPMB"],13:["Bản đồ số"],11:["Sa bàn ảo"]};
+function gen(){
+  const Q=[];const add=q=>q&&Q.push(q);
+  const prS=p=>p.pr[0].split(" – ")[0];const allPr=[...new Set(P.map(prS))];
+  P.forEach(p=>{
+    const gl=`Giải pháp ${pad(p.id)} · ${p.n}`;
+    // L1 pitch
+    let t=p.pitch;[p.n,...(MASK[p.id]||[])].forEach(w=>{t=t.replace(new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi"),"[…]")});
+    add(mk(0,"pitch",`Câu chào 30 giây dưới đây dùng cho giải pháp nào?<q>${esc(t)}</q>`,p.n,P.filter(o=>o.id!==p.id).map(nm),`Đây là câu chào của ${gl}.`,p.id));
+    // L1 group
+    add(mk(0,"group",`Giải pháp “${esc(p.n)}” thuộc nhóm nào trong cẩm nang?`,G[p.g],Object.values(G),`${p.n} thuộc nhóm ${G[p.g]}: ${GD[p.g]}.`,p.id));
+    // L1 tagline
+    add(mk(0,"tag",`Thông điệp định vị dưới đây là của giải pháp nào?<q>${esc(p.t)}</q>`,p.n,P.filter(o=>o.id!==p.id).map(nm),`Thông điệp định vị của ${gl}.`,p.id));
+    // L1 output (unique)
+    const uo=p.out.map(sp).filter(([a])=>!a.toLowerCase().includes(p.n.toLowerCase())&&!P.some(o=>o.id!==p.id&&o.out.some(x=>sp(x)[0]===a)));
+    if(uo.length){const[a,b]=rand(uo);add(mk(0,"out",`Hạng mục bàn giao “${esc(a)}” (${esc(b)}) là đầu ra của giải pháp nào?`,p.n,P.filter(o=>o.id!==p.id&&!o.out.some(x=>sp(x)[0]===a)).map(nm),`“${a}” là đầu ra bàn giao của ${gl}.`,p.id))}
+    // L2 qa
+    const[qq,qa]=sp(rand(p.qa));
+    const dq=P.filter(o=>o.id!==p.id).flatMap(o=>o.qa.map(sp)).filter(([x,y])=>x!==qq&&y.slice(0,25)!==qa.slice(0,25)).map(x=>x[1]);
+    add(mk(1,"qa",`Đang tư vấn “${esc(p.n)}”, khách nói:<q>${esc(qq)}</q>Câu trả lời chuẩn theo cẩm nang là?`,qa,dq,`Mục “Khách nói gì – VDCD trả lời thế nào” của ${gl}.`,p.id));
+    // L2 pain
+    const[pa,pb]=sp(rand(p.pain));
+    add(mk(1,"pain",`Khách hàng đang gặp điểm nghẽn:<q>${esc(pa)} – ${esc(pb)}</q>Giải pháp nào được xây dựng để gỡ đúng điểm nghẽn này?`,p.n,others(p,o=>o.g!==p.g&&!o.pain.some(x=>sp(x)[0]===pa)).map(nm),`Điểm nghẽn “${pa}” nằm trong thẻ ${gl}.`,p.id));
+    // L2 project
+    if(p.pj.length){const[ja,jb]=sp(rand(p.pj));const KW=["Dung Quất","Bình Minh","Tây Sơn","Bình Định","Đắk Nông","Lam Thành"].filter(k=>ja.includes(k));
+      add(mk(1,"pj",`Dự án “${esc(ja)}” – ${esc(jb)}. Đây là dự án tiêu biểu của giải pháp nào?`,p.n,others(p,o=>!o.pj.some(x=>KW.some(k=>x.includes(k)))).map(nm),`Dự án ${ja} được nêu trong thẻ ${gl}.`,p.id))}
+    // L2 steps
+    add(mk(1,"step",`Quy trình 6 bước sau là của giải pháp nào?<q>${esc(p.st.join(" → "))}</q>`,p.n,others(p).map(nm),`Quy trình triển khai của ${gl}.`,p.id));
+    // L3 law
+    const[lk,lq]=rand(p.law);const ks=lk.split(",");const cor=ks.map(k=>L[k]).join(" + ");
+    const pool=Object.keys(L).filter(k=>!ks.some(c=>eqOf(c).includes(k)));
+    const dl=[];for(let i=0;i<12;i++)dl.push(pick(pool,ks.length).map(k=>L[k]).join(" + "));
+    add(mk(2,"law",`Khi chào “${esc(p.n)}”, anh/chị nói với khách:<q>${esc(lq)}</q>Căn cứ pháp lý tương ứng là?`,cor,dl,`Căn cứ: ${cor} – mục “Căn cứ pháp lý” của ${gl}.`,p.id));
+    // L3 price
+    add(mk(2,"price",`Cách tính giá (nội bộ) của giải pháp “${esc(p.n)}” là?`,prS(p),allPr.filter(x=>x!==prS(p)),`${p.pr[0]}: ${p.pr.slice(1).join(" ")} (Chỉ để định hướng, không gửi nguyên văn cho khách.)`,p.id));
+    // L3 difference
+    const[da,db]=sp(rand(p.dif));
+    add(mk(2,"dif",`Điểm khác biệt sau là lập luận bán hàng của giải pháp nào?<q>${esc(da)}: ${esc(db)}</q>`,p.n,others(p,o=>!o.dif.some(x=>sp(x)[0]===da)).map(nm),`Một trong 3 điểm khác biệt của ${gl}.`,p.id));
+    // L3 cross-sell
+    const cx=byId(rand(p.x));const dx=P.filter(o=>o.id!==p.id&&!p.x.includes(o.id)&&!o.x.includes(p.id));
+    add(mk(2,"cross",`Khách hàng đã dùng “${esc(p.n)}”. Theo mục “Giải pháp bán kèm” trong cẩm nang, nên chào thêm giải pháp nào?`,cx.n,dx.map(nm),`Giải pháp bán kèm của ${p.n}: ${p.x.map(i=>byId(i).n).join(", ")}.`,p.id));
+  });
+  MAP.forEach(([k,ids,op])=>{
+    const o=P.find(x=>x.n===op);const rest=ids.filter(i=>i!==o.id).map(i=>byId(i).n);
+    add(mk(1,"map",`Gặp nhóm khách hàng “${esc(k)}”, theo bảng Tra nhanh nên MỞ ĐẦU bằng giải pháp nào?`,op,P.filter(x=>!ids.includes(x.id)).map(nm),`Với ${k}: mở đầu bằng ${op}${rest.length?", sau đó chào thêm "+rest.join(", "):""}.`,o.id));
+    if(rest.length>=3)add(mk(2,"open",`Với nhóm “${esc(k)}”, cẩm nang gợi ý nhiều giải pháp. Giải pháp nên dùng để MỞ ĐẦU câu chuyện là?`,op,rest,`Bảng Tra nhanh: ${k} – mở đầu bằng ${op}; các giải pháp ${rest.join(", ")} chào tiếp theo.`,o.id));
+  });
+  FIX.forEach(f=>add(mk(f[0],f[1],f[2],f[3],f[4],f[5],f[6])));
+  return Q;
+}
+function buildSet(){
+  const Q=gen();const out=[];
+  [0,1,2].forEach(lv=>{
+    const c=shuffle(Q.filter(q=>q.lv===lv));const tyMax=lv===0?4:3;const sel=[];const tc={},pc={};const used=new Set();
+    for(const lim of [1,2,3])for(const q of c){
+      if(sel.length>=CFG.PER[lv])break;if(used.has(q))continue;
+      if((tc[q.ty]||0)>=tyMax+(lim-1))continue;if(q.gp&&(pc[q.gp]||0)>=lim)continue;
+      sel.push(q);used.add(q);tc[q.ty]=(tc[q.ty]||0)+1;if(q.gp)pc[q.gp]=(pc[q.gp]||0)+1;
+    }
+    out.push(...shuffle(sel));
+  });
+  return out;
+}
+
+/* ---------- TRẠNG THÁI ---------- */
+let S=null,timer=null,user={dept:""};
+const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function show(id){document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("on",s.id===id));window.scrollTo(0,0)}
+function toast(m){const t=$("toast");t.textContent=m;t.style.display="block";clearTimeout(t._h);t._h=setTimeout(()=>t.style.display="none",2400)}
+function copyText(s,m){const done=()=>toast(m);try{navigator.clipboard.writeText(s).then(done,()=>fb())}catch(e){fb()}function fb(){const a=document.createElement("textarea");a.value=s;document.body.appendChild(a);a.select();try{document.execCommand("copy");done()}catch(e){prompt("Sao chép link:",s)}a.remove()}}
+
+/* ---------- HOME ---------- */
+function initHome(){
+  const last=LS.get("vdcd_user",{});
+  $("iName").value=last.name||"";$("iUnit").value=last.unit||"";$("iContact").value=last.contact||"";user.dept=last.dept||"";
+  const segs=$("iDept").querySelectorAll("button");
+  segs.forEach(b=>{b.classList.toggle("on",b.dataset.v===user.dept);b.onclick=()=>{user.dept=b.dataset.v;segs.forEach(x=>x.classList.toggle("on",x===b))}});
+  $("bStart").onclick=()=>{
+    const name=$("iName").value.trim().replace(/\s+/g," "),unit=$("iUnit").value.trim(),contact=$("iContact").value.trim();
+    if(name.length<4)return $("homeErr").textContent="Vui lòng nhập đầy đủ họ và tên.";
+    if(!unit)return $("homeErr").textContent="Vui lòng nhập đơn vị / công ty thành viên.";
+    if(!user.dept)return $("homeErr").textContent="Vui lòng chọn bộ phận.";
+    $("homeErr").textContent="";
+    Object.assign(user,{name,unit,contact});LS.set("vdcd_user",user);
+    start();
+  };
+}
+function start(){
+  S={qs:buildSet(),i:0,ans:[],score:0,streak:0,best:0,used50:false,leaves:0,t0:Date.now(),id:"VD-"+Date.now().toString(36).toUpperCase().slice(-6)+Math.random().toString(36).slice(2,5).toUpperCase()};
+  roundIntro(0);
+}
+function roundIntro(lv){
+  $("riTag").textContent="Vòng "+(lv+1)+" / 3";$("riNum").textContent=lv+1;
+  $("riName").textContent=LVN[lv];$("riDesc").textContent=LVD[lv]+` ${CFG.PER[lv]} câu · ${CFG.PTS[lv]} điểm/câu · ${CFG.TIME[lv]} giây/câu.`;
+  $("bRound").onclick=()=>{show("sPlay");renderQ()};
+  show("sRound");
+}
+
+/* ---------- PLAY ---------- */
+const KEYS="ABCD";
+function renderQ(){
+  const q=S.qs[S.i],lv=q.lv,tot=S.qs.length;
+  $("hLv").textContent=LVN[lv];$("hQ").textContent=`Câu ${S.i+1}/${tot}`;
+  $("hScore").textContent=`${S.score} điểm`;$("pBar").style.width=(S.i/tot*100)+"%";
+  $("hStreak").style.display=S.streak>=3?"":"none";$("hStreak").textContent=`🔥 ${S.streak} câu đúng liên tiếp`;
+  $("qType").textContent=TY[q.ty];$("qPts").textContent=`${CFG.PTS[lv]} điểm`;
+  $("qText").innerHTML=q.text;
+  $("qOpts").innerHTML=q.opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="k">${KEYS[i]}</span><span>${esc(o)}</span></button>`).join("");
+  $("qOpts").querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(+b.dataset.i));
+  $("qFb").className="fb";$("bNext").style.display="none";
+  $("b5050").disabled=S.used50;$("b5050").style.display="";
+  S.locked=false;S.qStart=Date.now();
+  const lim=CFG.TIME[lv]*1000;clearInterval(timer);
+  const tick=()=>{const left=Math.max(0,lim-(Date.now()-S.qStart));$("tBar").style.width=(left/lim*100)+"%";$("tWrap").classList.toggle("warn",left<8000);$("hTime").textContent="⏱ "+Math.ceil(left/1000)+" giây";if(left<=0){clearInterval(timer);answer(-1)}};
+  tick();timer=setInterval(tick,200);
+}
+function answer(ch){
+  if(S.locked)return;S.locked=true;clearInterval(timer);
+  const q=S.qs[S.i],ok=ch===q.ans,pts=ok?CFG.PTS[q.lv]:0;
+  S.score+=pts;S.streak=ok?S.streak+1:0;S.best=Math.max(S.best,S.streak);
+  S.ans.push({lv:q.lv,ty:q.ty,gp:q.gp,ok:ok?1:0,ch,t:Math.round((Date.now()-S.qStart)/1000)});
+  const bs=$("qOpts").querySelectorAll(".opt");
+  bs.forEach((b,i)=>{b.disabled=true;if(i===q.ans)b.classList.add("ok");else if(i===ch)b.classList.add("no")});
+  const link=q.gp?` <a href="${gpUrl(q.gp)}" target="_blank" rel="noopener">Mở giải pháp ↗</a>`:` <a href="${gpUrl(0)}" target="_blank" rel="noopener">Mở cẩm nang ↗</a>`;
+  const fb=$("qFb");fb.className="fb on "+(ok?"ok":"no");
+  fb.innerHTML=`<b class="h">${ok?`Chính xác! +${pts} điểm`:(ch<0?"Hết giờ!":"Chưa đúng.")}</b>${ok?"":`Đáp án đúng: <b>${KEYS[q.ans]}. ${esc(q.opts[q.ans])}</b><br>`}${esc(q.exp)}${link}`;
+  $("b5050").style.display="none";$("hScore").textContent=`${S.score} điểm`;
+  const last=S.i===S.qs.length-1,endRound=!last&&S.qs[S.i+1].lv!==q.lv;
+  $("bNext").textContent=last?"Xem kết quả →":endRound?"Sang vòng tiếp →":"Câu tiếp →";
+  $("bNext").style.display="";$("bNext").focus();
+}
+function next(){
+  if(!S.locked)return;
+  const q=S.qs[S.i];S.i++;
+  if(S.i>=S.qs.length)return finish();
+  if(S.qs[S.i].lv!==q.lv)return roundIntro(S.qs[S.i].lv);
+  renderQ();
+}
+function use5050(){
+  if(S.used50||S.locked)return;S.used50=true;$("b5050").disabled=true;
+  const q=S.qs[S.i];const wrong=shuffle([0,1,2,3].filter(i=>i!==q.ans)).slice(0,2);
+  $("qOpts").querySelectorAll(".opt").forEach((b,i)=>{if(wrong.includes(i)){b.disabled=true;b.classList.add("gone")}});
+}
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&S&&!S.done&&$("sPlay").classList.contains("on")){S.leaves++;setTimeout(()=>toast("Hệ thống đã ghi nhận anh/chị rời màn hình thi."),300)}});
+document.addEventListener("keydown",e=>{
+  if(!$("sPlay").classList.contains("on"))return;
+  if(!S.locked){const i="ABCD1234".indexOf(e.key.toUpperCase());if(i>=0){const b=$("qOpts").children[i%4];if(b&&!b.disabled)answer(i%4)}}
+  else if(e.key==="Enter"){e.preventDefault();next()}
+});
+
+/* ---------- KẾT QUẢ ---------- */
+function rankOf(s){return s>=85?["Chuyên gia giải pháp","Xuất sắc! Anh/chị đã sẵn sàng tư vấn mọi nhóm khách hàng."]:s>=70?["Vững vàng","Rất tốt. Ôn thêm các câu sai để đạt mức chuyên gia."]:s>=50?["Đạt – cần ôn thêm","Đã nắm phần cơ bản. Nên đọc lại thẻ các giải pháp bên dưới trước khi gặp khách."]:["Chưa đạt","Anh/chị nên đọc lại cẩm nang 18 giải pháp và làm lại thử thách."]}
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(36)}
+const b64e=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const b64d=s=>decodeURIComponent(escape(atob(s.replace(/-/g,"+").replace(/_/g,"/"))));
+function summary(){
+  const a=S.ans,r=[0,1,2].map(lv=>a.filter(x=>x.lv===lv&&x.ok).length*CFG.PTS[lv]);
+  const g=[1,2,3,4].map(gi=>{const xs=a.filter(x=>x.gp&&byId(x.gp).g===gi);return xs.length?Math.round(xs.filter(x=>x.ok).length/xs.length*100):-1});
+  return{v:1,i:S.id,n:user.name,u:user.unit,b:user.dept,s:S.score,c:a.filter(x=>x.ok).length,T:a.length,r,g,d:Math.round((Date.now()-S.t0)/1000),ts:Date.now()};
+}
+function resultLink(sm){const j=JSON.stringify(sm);return location.origin+location.pathname+"#kq="+b64e(j)+"."+hash(j+CFG.SALT)}
+const fmtD=s=>`${Math.floor(s/60)} phút ${pad(s%60)} giây`;
+function finish(){
+  S.done=true;const sm=summary();S.sm=sm;S.link=resultLink(sm);
+  const[rk,msg]=rankOf(sm.s);
+  const col=sm.s>=85?"#1E7A46":sm.s>=70?"#7A1F24":sm.s>=50?"#B7862B":"#B3261E";
+  $("rRing").style.background=`conic-gradient(${col} ${sm.s*3.6}deg,#EEF0F2 0)`;
+  $("rName").textContent=user.name;$("rMeta").textContent=`${user.unit} · ${user.dept} · ${new Date(sm.ts).toLocaleString("vi-VN")}`;
+  $("rRank").textContent=rk;$("rRank").style.color=col;$("rMsg").textContent=msg;
+  $("rC").textContent=`${sm.c}/${sm.T}`;$("rD").textContent=fmtD(sm.d);$("rId").textContent=sm.i;
+  let n=0;const tgt=sm.s;const an=setInterval(()=>{n=Math.min(tgt,n+2);$("rScore").textContent=n;if(n>=tgt)clearInterval(an)},18);
+  $("rRounds").innerHTML=[0,1,2].map(lv=>{const mx=CFG.PER[lv]*CFG.PTS[lv],v=sm.r[lv];return bar(LVN[lv],`${v}/${mx} điểm`,v/mx*100)}).join("");
+  $("rGroups").innerHTML=[1,2,3,4].map(gi=>sm.g[gi-1]<0?"":bar(G[gi],`${sm.g[gi-1]}% đúng`,sm.g[gi-1])).join("");
+  const wr=S.ans.map((a,i)=>({a,q:S.qs[i]})).filter(x=>!x.a.ok);
+  $("rvH").textContent=wr.length?`Các câu cần ôn lại (${wr.length})`:"Không có câu sai – tuyệt vời!";
+  $("rReview").innerHTML=wr.map(({a,q})=>`<div class="it"><div class="q">${q.text.replace(/<q>/g," “").replace(/<\/q>/g,"” ")}</div><div class="a">${a.ch>=0?`Anh/chị chọn: <span class="x">${esc(q.opts[a.ch])}</span><br>`:`<span class="x">Hết giờ</span><br>`}Đáp án đúng: <span class="y">${esc(q.opts[q.ans])}</span></div><div class="e">${esc(q.exp)} <a href="${gpUrl(q.gp)}" target="_blank" rel="noopener">${q.gp?"Mở giải pháp":"Mở cẩm nang"} ↗</a></div></div>`).join("");
+  const hist=LS.get("vdcd_hist",[]);hist.push({...sm,link:S.link,dp:user.dept,lv:S.leaves,det:payload().detail});LS.set("vdcd_hist",hist.slice(-50));
+  show("sResult");if(sm.s>=70)confetti();
+  send();
+}
+function bar(l,r,pct){const c=pct>=80?"var(--ok)":pct>=50?"var(--gold)":"var(--no)";return`<div class="bar"><div class="l"><span>${esc(l)}</span><span>${esc(r)}</span></div><div class="t"><div style="width:${Math.max(2,pct)}%;background:${c}"></div></div></div>`}
+function payload(){
+  const sm=S.sm;
+  return{id:sm.i,name:user.name,unit:user.unit,dept:user.dept,contact:user.contact||"",score:sm.s,correct:sm.c,total:sm.T,r1:sm.r[0],r2:sm.r[1],r3:sm.r[2],g1:sm.g[0],g2:sm.g[1],g3:sm.g[2],g4:sm.g[3],secs:sm.d,leaves:S.leaves,used50:S.used50?"Có":"Không",rank:rankOf(sm.s)[0],link:S.link,detail:JSON.stringify(S.ans.map(a=>[a.lv,a.ty,a.gp,a.ok,a.t]))};
+}
+async function postSheet(d){
+  try{const r=await fetch(CFG.SHEET_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)});const j=await r.json();return !!j.ok}
+  catch(e){try{await fetch(CFG.SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)});return true}catch(e2){return false}}
+}
+async function send(){
+  const st=$("rSend");
+  if(!CFG.SHEET_URL){st.className="sendst no";st.textContent="Bản chạy thử: chưa kết nối Google Sheet, kết quả chỉ lưu trên máy này.";return}
+  st.className="sendst";st.textContent="Đang gửi kết quả về Ban tổ chức…";$("bResend").style.display="none";
+  const ok=await postSheet(payload());
+  if(ok){st.className="sendst ok";st.textContent="✓ Đã gửi kết quả về Ban tổ chức."}
+  else{st.className="sendst no";st.textContent="Chưa gửi được (mất mạng?). Bấm “Gửi lại kết quả”.";$("bResend").style.display="";const qd=LS.get("vdcd_queue",[]);qd.push(payload());LS.set("vdcd_queue",qd)}
+}
+async function flushQueue(){if(!CFG.SHEET_URL)return;const qd=LS.get("vdcd_queue",[]);if(!qd.length)return;const left=[];for(const d of qd){if(!(await postSheet(d)))left.push(d)}LS.set("vdcd_queue",left)}
+function confetti(){const c=document.createElement("div");c.className="confetti";const cols=["#7A1F24","#A52A31","#B7862B","#1A1A1A","#5F6670"];for(let i=0;i<80;i++){const e=document.createElement("i");e.style.left=Math.random()*100+"vw";e.style.background=rand(cols);e.style.animationDuration=(2+Math.random()*2.5)+"s";e.style.animationDelay=Math.random()*.8+"s";c.appendChild(e)}document.body.appendChild(c);setTimeout(()=>c.remove(),5500)}
+
+/* ---------- XEM LINK KẾT QUẢ ---------- */
+function viewResult(tok){
+  let sm=null,valid=false;
+  try{const[b,h]=tok.split(".");const j=b64d(b);sm=JSON.parse(j);valid=hash(j+CFG.SALT)===h}catch(e){}
+  const el=$("vCert");
+  if(!sm){el.innerHTML=`<h2>Link kết quả không đọc được</h2><p class="sub">Vui lòng kiểm tra lại link đã nhận.</p>`;return show("sView")}
+  const[rk]=rankOf(sm.s);
+  el.innerHTML=`<div class="tag">Kết quả thử thách 18 giải pháp VDCD Group</div>
+  <div class="nm">${esc(sm.n)}</div><div class="sub">${esc(sm.u)} · ${esc(sm.b)}</div>
+  <div class="sc">${esc(sm.s)}<span style="font-size:28px;color:var(--gray)"> /100</span></div>
+  <div class="rank" style="margin-top:10px">${esc(rk)}</div>
+  <div class="kv" style="text-align:left;margin-top:22px">
+   <div><b>${esc(sm.c)}/${esc(sm.T)}</b><span>Câu đúng</span></div>
+   <div><b>${esc(sm.r.join(" · "))}</b><span>Điểm vòng 1 · 2 · 3</span></div>
+   <div><b style="font-size:18px">${esc(sm.i)}</b><span>Mã kết quả</span></div>
+  </div>
+  <p class="note" style="margin-top:16px">Làm bài lúc ${esc(new Date(sm.ts).toLocaleString("vi-VN"))} · thời gian ${esc(fmtD(sm.d))}</p>
+  <div class="vf ${valid?"ok":"no"}">${valid?"✓ Link kết quả nguyên vẹn":"✗ Link đã bị chỉnh sửa – không hợp lệ"}</div>`;
+  show("sView");
+}
+
+/* ---------- QUẢN TRỊ ---------- */
+const COLS=["time","id","name","unit","dept","contact","score","correct","total","r1","r2","r3","g1","g2","g3","g4","secs","leaves","used50","rank","link","detail"];
+let AD={rows:[],sort:"score",dir:-1};
+function setupHtml(){return`<h3>Chưa kết nối Google Sheet</h3><p class="note">Làm theo các bước dưới đây một lần duy nhất (khoảng 5 phút):</p><ol>
+<li>Tạo một Google Sheet mới, đặt tên “Kết quả thử thách 18 giải pháp”.</li>
+<li>Trên thanh menu của Sheet: <b>Tiện ích mở rộng → Apps Script</b>.</li>
+<li>Xóa hết chữ trong khung soạn thảo, dán toàn bộ nội dung file <code>Code.gs</code>, sửa mật khẩu ở dòng <code>ADMIN_KEY</code>, bấm biểu tượng 💾 Lưu.</li>
+<li>Bấm <b>Triển khai → Tùy chọn triển khai mới</b> → bánh răng chọn <b>Ứng dụng web</b> → “Thực thi với tư cách”: <b>Tôi</b>; “Người có quyền truy cập”: <b>Bất kỳ ai</b> → <b>Triển khai</b> → cấp quyền bằng tài khoản Google của chị.</li>
+<li>Sao chép <b>URL ứng dụng web</b> (dạng https://script.google.com/macros/s/…/exec).</li>
+<li>Mở file <code>index.html</code> bằng Notepad, tìm dòng <code>SHEET_URL:""</code>, dán link vào giữa hai dấu ngoặc kép, lưu lại rồi tải lên Vercel.</li></ol>
+<p class="note">Dưới đây là các kết quả đã làm trên máy này (dùng để chạy thử).</p>`}
+async function loadAdmin(){
+  $("aErr").textContent="";
+  if(!CFG.SHEET_URL){
+    $("aLogin").style.display="none";$("aSetup").style.display="";$("aSetup").innerHTML=setupHtml();
+    AD.rows=LS.get("vdcd_hist",[]).map(h=>({time:new Date(h.ts).toISOString(),id:h.i,name:h.n,unit:h.u,dept:h.dp||h.b,score:h.s,correct:h.c,total:h.T,r1:h.r[0],r2:h.r[1],r3:h.r[2],secs:h.d,leaves:h.lv??"",link:h.link,detail:h.det||"[]"}));
+    $("aBody").style.display="";return renderAdmin();
+  }
+  const k=$("aKey").value.trim();if(!k)return $("aErr").textContent="Nhập mật khẩu quản trị.";
+  $("bLoad").disabled=true;$("bLoad").textContent="Đang tải…";
+  try{
+    const r=await fetch(CFG.SHEET_URL+"?action=list&key="+encodeURIComponent(k));const j=await r.json();
+    if(!j.ok)throw new Error(j.error||"Sai mật khẩu");
+    sessionStorage.setItem("vdcd_ak",k);
+    AD.rows=j.rows.map(a=>Object.fromEntries(COLS.map((c,i)=>[c,a[i]])));
+    $("aLogin").style.display="none";$("aBody").style.display="";renderAdmin();
+  }catch(e){$("aErr").textContent="Không tải được: "+e.message}
+  $("bLoad").disabled=false;$("bLoad").textContent="Xem kết quả";
+}
+function adminView(){
+  const q=$("aQ").value.trim().toLowerCase(),dp=$("aDept").value;
+  let rs=AD.rows.filter(r=>(!dp||r.dept===dp)&&(!q||[r.name,r.unit,r.id,r.contact].join(" ").toLowerCase().includes(q)));
+  if($("aBest").checked){const m={};rs.forEach(r=>{const k=(r.name+"|"+r.unit).toLowerCase().replace(/\s+/g," ");if(!m[k]||+r.score>+m[k].score||(+r.score===+m[k].score&&+r.secs<+m[k].secs))m[k]=r});rs=Object.values(m)}
+  return rs;
+}
+function renderAdmin(){
+  const rs=adminView();const all=AD.rows;
+  const avg=rs.length?Math.round(rs.reduce((s,r)=>s+ +r.score,0)/rs.length*10)/10:0;
+  const people=new Set(all.map(r=>(r.name+"|"+r.unit).toLowerCase())).size;
+  $("aKpi").innerHTML=[[all.length,"Lượt thi"],[people,"Người tham gia"],[avg,"Điểm trung bình"],[rs.length?Math.round(rs.filter(r=>+r.score>=50).length/rs.length*100)+"%":"–","Tỷ lệ đạt (≥50)"],[rs.length?Math.max(...rs.map(r=>+r.score)):"–","Điểm cao nhất"]].map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
+  const H=[["#",""],["Họ và tên","name"],["Đơn vị","unit"],["Bộ phận","dept"],["Điểm","score"],["Đúng","correct"],["V1","r1"],["V2","r2"],["V3","r3"],["Thời gian","secs"],["Rời màn hình","leaves"],["Ngày thi","time"],["Mã","id"],["Link",""]];
+  $("aHead").innerHTML=H.map(([l,k])=>`<th data-k="${k}">${l}${AD.sort===k&&k?(AD.dir<0?" ↓":" ↑"):""}</th>`).join("");
+  $("aHead").querySelectorAll("th").forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(!k)return;AD.dir=AD.sort===k?-AD.dir:-1;AD.sort=k;renderAdmin()});
+  const k=AD.sort,num=["score","correct","r1","r2","r3","secs","leaves"].includes(k);
+  rs.sort((a,b)=>{let x=a[k],y=b[k];if(num){x=+x;y=+y}else{x=String(x);y=String(y)}return(x>y?1:x<y?-1:0)*AD.dir||(+a.secs-+b.secs)});
+  $("aRows").innerHTML=rs.map((r,i)=>`<tr class="${i<3&&k==="score"&&AD.dir<0?"top1":""}"><td class="n">${i+1}</td><td><b>${esc(r.name)}</b></td><td>${esc(r.unit)}</td><td>${esc(r.dept)}</td><td class="n"><b>${esc(r.score)}</b></td><td class="n">${esc(r.correct)}/${esc(r.total)}</td><td class="n">${esc(r.r1)}</td><td class="n">${esc(r.r2)}</td><td class="n">${esc(r.r3)}</td><td class="n">${r.secs!==""?esc(fmtD(+r.secs)):""}</td><td class="n ${+r.leaves>=3?"warnc":""}">${esc(r.leaves)}</td><td>${r.time?esc(new Date(r.time).toLocaleString("vi-VN")):""}</td><td>${esc(r.id)}</td><td>${/^https:\/\//.test(r.link||"")?`<a href="${esc(r.link)}" target="_blank" rel="noopener">Xem</a>`:""}</td></tr>`).join("")||`<tr><td colspan="14">Chưa có kết quả.</td></tr>`;
+  // phân tích
+  const sol={},ty={};
+  AD.rows.forEach(r=>{let d=[];try{d=JSON.parse(r.detail||"[]")}catch(e){}d.forEach(([lv,t,gp,ok])=>{if(gp){sol[gp]=sol[gp]||[0,0];sol[gp][0]++;if(!ok)sol[gp][1]++}ty[t]=ty[t]||[0,0];ty[t][0]++;if(!ok)ty[t][1]++})});
+  const sb=Object.entries(sol).map(([g,[n,w]])=>({l:`${pad(g)} · ${byId(+g).n}`,n,w,p:Math.round(w/n*100),g:+g})).sort((a,b)=>b.p-a.p);
+  $("aSol").innerHTML=sb.length?sb.map(x=>badBar(x.l,`${x.p}% sai (${x.w}/${x.n})`,x.p,gpUrl(x.g))).join(""):`<p class="note">Chưa có dữ liệu.</p>`;
+  const tb=Object.entries(ty).map(([t,[n,w]])=>({l:TY[t]||t,n,w,p:Math.round(w/n*100)})).sort((a,b)=>b.p-a.p);
+  $("aType").innerHTML=tb.length?tb.map(x=>badBar(x.l,`${x.p}% sai`,x.p)).join(""):`<p class="note">Chưa có dữ liệu.</p>`;
+  const dg={};rs.forEach(r=>{dg[r.dept]=dg[r.dept]||[];dg[r.dept].push(+r.score)});
+  $("aDeptB").innerHTML=Object.entries(dg).map(([d,a])=>{const v=Math.round(a.reduce((s,x)=>s+x,0)/a.length);return bar(`${d} (${a.length} người)`,`${v} điểm`,v)}).join("")||`<p class="note">Chưa có dữ liệu.</p>`;
+}
+function badBar(l,r,p,u){const c=p>=50?"var(--no)":p>=30?"var(--gold)":"var(--ok)";return`<div class="bar"><div class="l"><span>${esc(l)}${u?` <a href="${u}" target="_blank" rel="noopener">↗</a>`:""}</span><span>${esc(r)}</span></div><div class="t"><div style="width:${Math.max(2,p)}%;background:${c}"></div></div></div>`}
+function csv(){
+  const rs=adminView();const H=["Họ và tên","Đơn vị","Bộ phận","Liên hệ","Điểm","Câu đúng","Vòng 1","Vòng 2","Vòng 3","Thời gian (giây)","Rời màn hình","Xếp loại","Ngày thi","Mã kết quả","Link kết quả"];
+  const K=["name","unit","dept","contact","score","correct","r1","r2","r3","secs","leaves","rank","time","id","link"];
+  const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;
+  const s="﻿"+[H.map(q).join(","),...rs.map(r=>K.map(k=>q(r[k])).join(","))].join("\r\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([s],{type:"text/csv;charset=utf-8"}));a.download="Ket qua thu thach 18 giai phap.csv";a.click();
+}
+
+/* ---------- KHỞI ĐỘNG ---------- */
+function route(){
+  clearInterval(timer);
+  const h=location.hash;
+  if(h.startsWith("#kq="))return viewResult(h.slice(4));
+  if(h==="#admin"||h==="#quan-tri"){show("sAdmin");const k=sessionStorage.getItem("vdcd_ak");if(k)$("aKey").value=k;if(!CFG.SHEET_URL||k)loadAdmin();return}
+  if(!S||S.done)show("sHome");
+}
+$("lnkCN").href=CFG.CAMNANG;
+$("bNext").onclick=next;$("b5050").onclick=use5050;
+$("bCopy").onclick=()=>copyText(S.link,"Đã sao chép link kết quả");
+$("bPrint").onclick=()=>window.print();$("bResend").onclick=send;
+$("bAgain").onclick=()=>{S=null;show("sHome")};
+$("bLoad").onclick=loadAdmin;$("aKey").onkeydown=e=>{if(e.key==="Enter")loadAdmin()};
+$("bRefresh").onclick=()=>CFG.SHEET_URL?($("aKey").value=sessionStorage.getItem("vdcd_ak")||$("aKey").value,loadAdmin()):loadAdmin();
+$("bCsv").onclick=csv;["aQ","aDept","aBest"].forEach(i=>$(i).addEventListener("input",renderAdmin));
+window.addEventListener("hashchange",route);
+window.addEventListener("beforeunload",e=>{if(S&&!S.done&&S.i>0){e.preventDefault();e.returnValue=""}});
+initHome();route();flushQueue();
+</script>
+</body>
+</html>
